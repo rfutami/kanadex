@@ -36,7 +36,7 @@ export function recordAttempt(
   }
   const entry: KanaProgress = {
     kanaId,
-    status: base.status,
+    status: base.status === 'locked' ? 'learning' : base.status,
     bestScore: Math.max(base.bestScore, score),
     freeAttempts: base.freeAttempts,
     guidedAttempts: base.guidedAttempts,

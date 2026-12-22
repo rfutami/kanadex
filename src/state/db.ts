@@ -8,26 +8,64 @@ export const DB_KEYS = {
   settings: 'settings',
 } as const
 
+const memory = new Map<string, unknown>()
+
+function hasIndexedDb(): boolean {
+  return typeof indexedDB !== 'undefined'
+}
+
+async function readValue<T>(key: string): Promise<T | undefined> {
+  if (hasIndexedDb()) {
+    try {
+      return await get<T>(key)
+    } catch {
+      /* usar respaldo */
+    }
+  }
+  try {
+    const raw = localStorage.getItem(key)
+    return raw === null ? undefined : (JSON.parse(raw) as T)
+  } catch {
+    return memory.get(key) as T | undefined
+  }
+}
+
+async function writeValue<T>(key: string, value: T): Promise<void> {
+  if (hasIndexedDb()) {
+    try {
+      await set(key, value)
+      return
+    } catch {
+      /* usar respaldo */
+    }
+  }
+  try {
+    localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    memory.set(key, value)
+  }
+}
+
 export async function loadProgress(): Promise<Record<string, KanaProgress>> {
-  return (await get<Record<string, KanaProgress>>(DB_KEYS.progress)) ?? {}
+  return (await readValue<Record<string, KanaProgress>>(DB_KEYS.progress)) ?? {}
 }
 
 export async function saveProgress(progress: Record<string, KanaProgress>): Promise<void> {
-  await set(DB_KEYS.progress, progress)
+  await writeValue(DB_KEYS.progress, progress)
 }
 
 export async function loadPokedex(): Promise<Record<string, number>> {
-  return (await get<Record<string, number>>(DB_KEYS.pokedex)) ?? {}
+  return (await readValue<Record<string, number>>(DB_KEYS.pokedex)) ?? {}
 }
 
 export async function savePokedex(pokedex: Record<string, number>): Promise<void> {
-  await set(DB_KEYS.pokedex, pokedex)
+  await writeValue(DB_KEYS.pokedex, pokedex)
 }
 
 export async function loadSettings(): Promise<Settings | undefined> {
-  return get<Settings>(DB_KEYS.settings)
+  return readValue<Settings>(DB_KEYS.settings)
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {
-  await set(DB_KEYS.settings, settings)
+  await writeValue(DB_KEYS.settings, settings)
 }

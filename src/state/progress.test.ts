@@ -46,6 +46,13 @@ describe('recordAttempt', () => {
     p = recordAttempt(p, 'あ', 80, 'free', 3)
     expect(p.bestScore).toBe(95)
   })
+
+  it('nota 79 no cuenta y nota 80 exacta sí cuenta', () => {
+    let p = recordAttempt(undefined, 'あ', 79, 'free', 1)
+    expect(p.freeAttempts).toBe(0)
+    p = recordAttempt(p, 'あ', 80, 'free', 2)
+    expect(p.freeAttempts).toBe(1)
+  })
 })
 
 describe('masteredKanaIds', () => {
