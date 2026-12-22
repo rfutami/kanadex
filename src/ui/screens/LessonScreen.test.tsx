@@ -1,10 +1,42 @@
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LessonScreen } from './LessonScreen'
 import { DEFAULT_SETTINGS } from '../../state/settings'
 import { getKana } from '../../data/kana-data'
 import { byId } from '../../data/pokemon'
+import { loadPokedex, loadProgress, saveProgress } from '../../state/db'
+import type { KanaProgress } from '../../state/progress'
+
+const RECT = {
+  left: 0, top: 0, width: 300, height: 300, right: 300, bottom: 300, x: 0, y: 0,
+  toJSON: () => ({}),
+} as DOMRect
+
+function getCanvas(): HTMLCanvasElement {
+  const canvas = screen.getByRole('img', { name: /lienzo/i }) as HTMLCanvasElement
+  canvas.getBoundingClientRect = () => RECT
+  return canvas
+}
+
+function drawStroke(canvas: HTMLElement, points: { x: number; y: number }[]) {
+  const [first, ...rest] = points
+  fireEvent.pointerDown(canvas, { pointerId: 1, pointerType: 'touch', clientX: first.x * 300, clientY: first.y * 300 })
+  for (const p of rest) {
+    fireEvent.pointerMove(canvas, { pointerId: 1, pointerType: 'touch', clientX: p.x * 300, clientY: p.y * 300 })
+  }
+  const last = points[points.length - 1]
+  fireEvent.pointerUp(canvas, { pointerId: 1, pointerType: 'touch', clientX: last.x * 300, clientY: last.y * 300 })
+}
+
+function drawRefStroke(canvas: HTMLElement, kanaId: string, index: number) {
+  const kana = getKana(kanaId)!
+  drawStroke(canvas, kana.strokes[index].points)
+}
+
+beforeEach(() => {
+  localStorage.clear()
+})
 
 beforeAll(() => {
   const ctx = {
@@ -12,10 +44,6 @@ beforeAll(() => {
     stroke: vi.fn(), fillText: vi.fn(),
   }
   HTMLCanvasElement.prototype.getContext = vi.fn(() => ctx) as unknown as typeof HTMLCanvasElement.prototype.getContext
-})
-
-beforeEach(() => {
-  localStorage.clear()
 })
 
 describe('LessonScreen', () => {
@@ -35,5 +63,96 @@ describe('LessonScreen', () => {
     render(<LessonScreen target={{ kana, pokemon }} settings={DEFAULT_SETTINGS} onClose={() => {}} onCaught={() => {}} />)
     expect(await screen.findByText('ピカチュウ')).toBeInTheDocument()
     expect(screen.getByText(/Pikachu/)).toBeInTheDocument()
+  })
+
+  it('en guiado valida trazo a trazo hasta habilitar Completar', async () => {
+    const user = userEvent.setup()
+    const kana = getKana('い')!
+    render(<LessonScreen target={{ kana }} settings={DEFAULT_SETTINGS} onClose={() => {}} onCaught={() => {}} />)
+    const canvas = getCanvas()
+    drawRefStroke(canvas, 'い', 0)
+    expect(await screen.findByText('Trazo 1 correcto — sigue con el 2')).toBeInTheDocument()
+    drawRefStroke(canvas, 'い', 1)
+    expect(await screen.findByText('¡Todos los trazos hechos!')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Completar' }))
+    expect(await screen.findByText(/\/100/)).toBeInTheDocument()
+  })
+
+  it('en guiado descarta un trazo fallido y el reintento se evalúa contra el mismo trazo', async () => {
+    const kana = getKana('い')!
+    render(<LessonScreen target={{ kana }} settings={DEFAULT_SETTINGS} onClose={() => {}} onCaught={() => {}} />)
+    const canvas = getCanvas()
+    drawStroke(canvas, [{ x: 0.05, y: 0.05 }, { x: 0.1, y: 0.1 }])
+    expect(await screen.findByText(/Trazo 1: repasa/)).toBeInTheDocument()
+    expect(screen.queryByText(/Trazo 2/)).not.toBeInTheDocument()
+    drawRefStroke(canvas, 'い', 0)
+    expect(await screen.findByText('Trazo 1 correcto — sigue con el 2')).toBeInTheDocument()
+  })
+
+  it('Deshacer hasta cero limpia mensaje y feedback', async () => {
+    const user = userEvent.setup()
+    const kana = getKana('い')!
+    render(<LessonScreen target={{ kana }} settings={DEFAULT_SETTINGS} onClose={() => {}} onCaught={() => {}} />)
+    const canvas = getCanvas()
+    drawRefStroke(canvas, 'い', 0)
+    expect(await screen.findByText(/correcto/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Deshacer' }))
+    expect(screen.queryByText(/correcto/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Completar' })).not.toBeInTheDocument()
+  })
+
+  it('en libre evalúa, persiste el intento y llama onClose al capturar', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    const kana = getKana('い')!
+    render(<LessonScreen target={{ kana }} settings={DEFAULT_SETTINGS} onClose={onClose} onCaught={() => {}} />)
+    await user.click(screen.getByRole('button', { name: 'Libre' }))
+    const canvas = getCanvas()
+    drawRefStroke(canvas, 'い', 0)
+    drawRefStroke(canvas, 'い', 1)
+    await user.click(screen.getByRole('button', { name: 'Terminar' }))
+    expect(await screen.findByText(/\/100/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '¡Capturar! →' }))
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    const progress = await loadProgress()
+    expect(progress['い']?.freeAttempts).toBe(1)
+  })
+
+  it('al dominar el kana captura el Pokémon pendiente y lo notifica', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    const onCaught = vi.fn()
+    const kana = getKana('ト')!
+    const pokemon = byId(84)!
+    const saved: KanaProgress = {
+      kanaId: 'ト', status: 'learning', bestScore: 90, freeAttempts: 2, guidedAttempts: 0, lastPracticed: 1,
+    }
+    await saveProgress({ 'ト': saved })
+    render(<LessonScreen target={{ kana, pokemon }} settings={DEFAULT_SETTINGS} onClose={onClose} onCaught={onCaught} />)
+    await user.click(screen.getByRole('button', { name: 'Libre' }))
+    const canvas = getCanvas()
+    drawRefStroke(canvas, 'ト', 0)
+    drawRefStroke(canvas, 'ト', 1)
+    await user.click(screen.getByRole('button', { name: 'Terminar' }))
+    await user.click(await screen.findByRole('button', { name: '¡Capturar! →' }))
+    await waitFor(() => expect(onCaught).toHaveBeenCalled())
+    const caughtList = onCaught.mock.calls[0][0] as { id: number }[]
+    expect(caughtList.map((p) => p.id)).toContain(84)
+    await waitFor(async () => {
+      const pokedex = await loadPokedex()
+      expect(pokedex['84']).toBeDefined()
+    })
+    expect(onClose).toHaveBeenCalled()
+  })
+
+  it('oculta el romaji del kana según el ajuste', () => {
+    const kana = getKana('あ')!
+    const view = render(
+      <LessonScreen target={{ kana }} settings={{ ...DEFAULT_SETTINGS, romaji: false }} onClose={() => {}} onCaught={() => {}} />,
+    )
+    expect(view.container.querySelector('.lesson-kana-romaji')).toBeNull()
+    view.unmount()
+    const view2 = render(<LessonScreen target={{ kana }} settings={DEFAULT_SETTINGS} onClose={() => {}} onCaught={() => {}} />)
+    expect(view2.container.querySelector('.lesson-kana-romaji')?.textContent).toBe('a')
   })
 })
