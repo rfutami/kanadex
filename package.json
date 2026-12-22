@@ -12,7 +12,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:data": "node scripts/fetch-kanjivg.mjs && node scripts/build-kana-data.mjs && node scripts/fetch-pokemon.mjs && node scripts/build-pokemon-data.mjs"
   },
   "dependencies": {
     "idb-keyval": "^6.3.0",
