@@ -25,9 +25,13 @@ export function CaptureOverlay({ pokemon, count, settings, onNext, onClose }: Ca
       cancelled = true
     }
   }, [settings.audio])
+  const retryTts = () => {
+    if (!settings.audio || ttsState !== 'unavailable') return
+    void ttsAvailable().then((ok) => setTtsState(ok ? 'ok' : 'unavailable'))
+  }
 
   return (
-    <div className="capture-overlay">
+    <div className="capture-overlay" onPointerDown={retryTts}>
       <div
         className="capture-card"
         role="dialog"

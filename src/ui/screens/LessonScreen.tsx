@@ -133,7 +133,7 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
       progress[kana.id] = next
       await saveProgress(progress)
       const counted = result.score >= CALIBRATION.MASTERY_SCORE
-      if (isMastered(next)) {
+      if (isMastered(next) && (!isNamePractice || counted)) {
         const mastered = masteredKanaIds(progress)
         const pokedex = await loadPokedex()
         const newly = POKEMON.filter((p) => isPokemonCaught(p, mastered) && !pokedex[p.id])

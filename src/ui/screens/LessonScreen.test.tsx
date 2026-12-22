@@ -173,6 +173,32 @@ describe('LessonScreen', () => {
     expect(onCaught).not.toHaveBeenCalled()
   })
 
+  it('en práctica de nombre un kana ya dominado no avanza con nota baja', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    await saveProgress({
+      'ひ': { kanaId: 'ひ', status: 'mastered', bestScore: 95, freeAttempts: 3, guidedAttempts: 0, lastPracticed: 1 },
+      'か': { kanaId: 'か', status: 'learning', bestScore: 90, freeAttempts: 2, guidedAttempts: 0, lastPracticed: 1 },
+    })
+    const kana = getKana('ひ')!
+    render(
+      <LessonScreen
+        target={{ kana, pokemon: byId(25)!, kanaQueue: [kana, getKana('か')!] }}
+        settings={DEFAULT_SETTINGS}
+        onClose={onClose}
+        onCaught={() => {}}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Libre' }))
+    const canvas = getCanvas()
+    drawStroke(canvas, [{ x: 0.05, y: 0.05 }, { x: 0.1, y: 0.1 }])
+    await user.click(screen.getByRole('button', { name: 'Terminar' }))
+    await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
+    expect(await screen.findByText(/Nota mínima: 80/)).toBeInTheDocument()
+    expect(screen.queryByText(/Siguiente/)).not.toBeInTheDocument()
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
   it('al dominar el kana captura el Pokémon pendiente y lo notifica', async () => {
     const user = userEvent.setup()
     const onClose = vi.fn()
