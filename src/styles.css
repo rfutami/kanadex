@@ -337,3 +337,25 @@ button.btn-danger { background: var(--red); border-color: var(--red); color: #ff
 .capture-name { font-size: 20px; font-weight: 700; }
 
 .capture-sub { font-size: 13px; color: var(--gray); }
+
+.review-list { display: flex; flex-direction: column; gap: 8px; }
+
+.review-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  text-align: left;
+}
+
+.review-kana { font-size: 24px; font-weight: 700; }
+
+.review-romaji { color: var(--gray); }
+
+.review-score { margin-left: auto; color: var(--red); font-weight: 700; }
