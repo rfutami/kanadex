@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import { TabBar, type Tab } from './TabBar'
+import { useEffect, useRef, useState } from 'react'
+import { TabBar } from './TabBar'
+import type { Tab } from './TabBar'
 import { PokedexScreen } from './screens/PokedexScreen'
 import { RutasScreen } from './screens/RutasScreen'
 import { ReviewScreen } from './screens/ReviewScreen'
@@ -7,28 +8,33 @@ import { SettingsScreen } from './screens/SettingsScreen'
 import { LessonScreen } from './screens/LessonScreen'
 import { CaptureOverlay } from './screens/CaptureOverlay'
 import { loadSettings, saveSettings } from '../state/db'
-import { DEFAULT_SETTINGS, type Settings } from '../state/settings'
+import { DEFAULT_SETTINGS } from '../state/settings'
+import type { Settings } from '../state/settings'
 import type { PokemonData } from '../data/pokemon'
 import type { LessonTarget } from './types'
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('pokedex')
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
+  const [settingsLoaded, setSettingsLoaded] = useState(false)
   const [lesson, setLesson] = useState<LessonTarget | null>(null)
   const [caughtQueue, setCaughtQueue] = useState<PokemonData[]>([])
+  const dirtyRef = useRef(false)
 
   useEffect(() => {
     void loadSettings().then((s) => {
-      if (s) setSettings(s)
+      if (s && !dirtyRef.current) setSettings({ ...DEFAULT_SETTINGS, ...s })
+      setSettingsLoaded(true)
     })
   }, [])
 
+  useEffect(() => {
+    if (settingsLoaded) void saveSettings(settings)
+  }, [settings, settingsLoaded])
+
   const updateSettings = (patch: Partial<Settings>) => {
-    setSettings((prev) => {
-      const next = { ...prev, ...patch }
-      void saveSettings(next)
-      return next
-    })
+    dirtyRef.current = true
+    setSettings((prev) => ({ ...prev, ...patch }))
   }
 
   if (caughtQueue.length > 0) {
@@ -37,19 +43,29 @@ export default function App() {
         pokemon={caughtQueue[0]}
         count={caughtQueue.length}
         onNext={() => setCaughtQueue((q) => q.slice(1))}
-        onClose={() => setCaughtQueue([])}
+        onClose={() => {
+          setCaughtQueue([])
+          setTab('pokedex')
+        }}
       />
     )
   }
 
   if (lesson) {
     return (
-      <LessonScreen
-        target={lesson}
-        settings={settings}
-        onClose={() => setLesson(null)}
-        onCaught={(list) => setCaughtQueue(list)}
-      />
+      <div className="app">
+        <main className="app-main">
+          <LessonScreen
+            target={lesson}
+            settings={settings}
+            onClose={() => setLesson(null)}
+            onCaught={(list) => {
+              setLesson(null)
+              setCaughtQueue(list)
+            }}
+          />
+        </main>
+      </div>
     )
   }
 
