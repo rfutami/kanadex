@@ -17,5 +17,8 @@ describe('ReviewScreen', () => {
     render(<ReviewScreen settings={DEFAULT_SETTINGS} onPractice={() => {}} />)
     expect(await screen.findByText(/\(i\) — 20\/100/)).toBeInTheDocument()
     expect(screen.getByText(/\(a\) — 45\/100/)).toBeInTheDocument()
+    const labels = screen.getAllByText(/—/).map((el) => el.textContent)
+    expect(labels[0]).toBe('(i) — 20/100')
+    expect(labels[1]).toBe('(a) — 45/100')
   })
 })
