@@ -40,6 +40,7 @@ export default function App() {
   if (caughtQueue.length > 0) {
     return (
       <CaptureOverlay
+        key={caughtQueue[0].id}
         pokemon={caughtQueue[0]}
         count={caughtQueue.length}
         onNext={() => setCaughtQueue((q) => q.slice(1))}

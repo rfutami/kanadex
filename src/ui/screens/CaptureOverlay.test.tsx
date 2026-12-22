@@ -32,4 +32,12 @@ describe('CaptureOverlay', () => {
     render(<CaptureOverlay pokemon={byId(1)!} count={3} onNext={() => {}} onClose={() => {}} />)
     expect(screen.getByText('3 Pokémon nuevos')).toBeInTheDocument()
   })
+
+  it('enfoca la acción principal al montar (Siguiente si hay cola, Ver Pokédex si es la última)', () => {
+    const view = render(<CaptureOverlay pokemon={byId(25)!} count={2} onNext={() => {}} onClose={() => {}} />)
+    expect(screen.getByRole('button', { name: /siguiente captura/i })).toHaveFocus()
+    view.unmount()
+    render(<CaptureOverlay pokemon={byId(25)!} count={1} onNext={() => {}} onClose={() => {}} />)
+    expect(screen.getByRole('button', { name: /ver pokédex/i })).toHaveFocus()
+  })
 })
