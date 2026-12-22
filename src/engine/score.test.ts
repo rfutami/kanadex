@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { CALIBRATION } from './calibration'
 import { scoreKana } from './score'
 import { checkStrokeCount, checkBrokenStroke, orderComponent } from './rules'
 import type { KanaData, Stroke } from './types'
@@ -32,13 +33,40 @@ describe('scoreKana', () => {
   it('número de trazos incorrecto genera error y penaliza', () => {
     const res = scoreKana([perfect[0]], kana)
     expect(res.errors.some((e) => e.type === 'stroke-count')).toBe(true)
-    expect(res.score).toBeLessThan(100)
+    expect(res.score).toBeLessThan(CALIBRATION.MASTERY_SCORE)
   })
 
-  it('orden invertido genera error de orden', () => {
+  it('dibujar un solo trazo de dos puntúa menos que dibujar dos perfectos', () => {
+    const one = scoreKana([perfect[0]], kana).score
+    const two = scoreKana(perfect, kana).score
+    expect(one).toBeLessThan(two)
+    expect(one).toBeLessThan(CALIBRATION.MASTERY_SCORE)
+  })
+
+  it('orden invertido genera error de orden y no permite dominar', () => {
     const res = scoreKana([perfect[1], perfect[0]], kana)
     expect(res.errors.some((e) => e.type === 'order')).toBe(true)
-    expect(res.score).toBeLessThan(100)
+    expect(res.score).toBeLessThan(CALIBRATION.MASTERY_SCORE)
+    const child = scoreKana([perfect[1], perfect[0]], kana, { severity: 'child' })
+    expect(child.score).toBeLessThan(CALIBRATION.MASTERY_SCORE)
+  })
+
+  it('trazos todos invertidos (dirección) no permiten dominar', () => {
+    const reversed: Stroke[] = [
+      [...kana.strokes[0].points].reverse(),
+      [...kana.strokes[1].points].reverse(),
+    ]
+    const res = scoreKana(reversed, kana)
+    expect(res.errors.some((e) => e.type === 'direction')).toBe(true)
+    expect(res.score).toBeLessThan(CALIBRATION.MASTERY_SCORE)
+  })
+
+  it('un trazo extra genera error de trazo partido y baja la nota', () => {
+    const extra: Stroke = [{ x: 0.05, y: 0.05 }, { x: 0.1, y: 0.1 }]
+    const res = scoreKana([...perfect, extra], kana)
+    expect(res.errors.some((e) => e.type === 'broken-stroke')).toBe(true)
+    expect(res.errors.some((e) => e.type === 'stroke-count')).toBe(false)
+    expect(res.score).toBeLessThan(CALIBRATION.MASTERY_SCORE)
   })
 
   it('sin trazos puntúa 0', () => {

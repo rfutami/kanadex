@@ -20,11 +20,17 @@ export function scoreKana(
   const results: StrokeResult[] = analyzeStrokes(userStrokes, kana)
   const errors: KanaError[] = []
 
-  const countErr = checkStrokeCount(userStrokes.length, kana.strokes.length)
-  if (countErr) errors.push(countErr)
-  const brokenErr = checkBrokenStroke(userStrokes.length, kana.strokes.length)
-  if (brokenErr) errors.push(brokenErr)
-  if (userStrokes.length === kana.strokes.length) {
+  const missing = userStrokes.length < kana.strokes.length
+  const extra = userStrokes.length > kana.strokes.length
+  if (missing) {
+    const countErr = checkStrokeCount(userStrokes.length, kana.strokes.length)
+    if (countErr) errors.push(countErr)
+  }
+  if (extra) {
+    const brokenErr = checkBrokenStroke(userStrokes.length, kana.strokes.length)
+    if (brokenErr) errors.push(brokenErr)
+  }
+  if (results.some((r) => r.matchedRef >= 0 && !r.orderOk)) {
     const orderErr = checkOrder(results)
     if (orderErr) errors.push(orderErr)
   }
@@ -35,14 +41,17 @@ export function scoreKana(
     }
   }
 
-  const meanOverall = results.length
-    ? results.reduce((s, r) => s + r.overall, 0) / results.length
-    : 0
+  const totalOverall = results.reduce((s, r) => s + r.overall, 0)
+  const denominator = Math.max(kana.strokes.length, results.length, 1)
+  const meanOverall = totalOverall / denominator
   const orderScore = orderComponent(results)
   const base = meanOverall * (1 - CALIBRATION.ORDER_FRACTION) + orderScore * CALIBRATION.ORDER_FRACTION
-  const countPenalty = countErr ? 20 : 0
+  const countPenalty = missing || extra ? 20 : 0
   const raw = clamp(base - countPenalty, 0, 100)
-  const score = Math.round(clamp(raw * CALIBRATION.SEVERITY_MULTIPLIER[severity], 0, 100))
+  let score = Math.round(clamp(raw * CALIBRATION.SEVERITY_MULTIPLIER[severity], 0, 100))
+  if (errors.length > 0) {
+    score = Math.min(score, CALIBRATION.MASTERY_SCORE - 1)
+  }
 
   return { score, strokeResults: results, errors }
 }
