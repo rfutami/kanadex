@@ -8,17 +8,18 @@ interface SpriteProps {
 }
 
 export function Sprite({ src, alt, className = '', silhouette = false }: SpriteProps) {
-  const [error, setError] = useState(false)
-  if (error) {
-    return <div className={`sprite-fallback ${className}`} role="img" aria-label={alt} />
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+
+  if (failedSrc === src) {
+    return <div className={`sprite-fallback ${className}`.trim()} role="img" aria-label={alt} />
   }
   return (
     <img
       src={src}
       alt={alt}
-      className={`${silhouette ? 'sprite-silhouette' : ''} ${className}`}
+      className={`sprite ${silhouette ? 'sprite-silhouette' : ''} ${className}`.trim()}
       loading="lazy"
-      onError={() => setError(true)}
+      onError={() => setFailedSrc(src)}
     />
   )
 }
