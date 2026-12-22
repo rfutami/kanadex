@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { rowsFor, allKanaChars, toKatakana } from '../../data/kana'
 import { kanaToPokemonMap } from '../../data/derive'
 import { POKEMON, byId } from '../../data/pokemon'
+import type { PokemonData } from '../../data/pokemon'
 import { loadProgress } from '../../state/db'
 import type { KanaProgress } from '../../state/progress'
 import type { Settings } from '../../state/settings'
@@ -13,6 +14,19 @@ interface RutasScreenProps {
   onPractice(target: LessonTarget): void
 }
 
+const KANA_MAP = kanaToPokemonMap(POKEMON)
+
+function rewardsForRow(row: ReadonlyArray<readonly [string, string]>): PokemonData[] {
+  const rewards = new Set<number>()
+  for (const [c] of row) {
+    for (const id of KANA_MAP.get(toKatakana(c)) ?? []) rewards.add(id)
+  }
+  return [...rewards]
+    .sort((a, b) => a - b)
+    .map((id) => byId(id))
+    .filter((p): p is PokemonData => p !== undefined)
+}
+
 export function RutasScreen({ settings, onPractice }: RutasScreenProps) {
   const [progress, setProgress] = useState<Record<string, KanaProgress>>({})
 
@@ -21,7 +35,6 @@ export function RutasScreen({ settings, onPractice }: RutasScreenProps) {
   }, [])
 
   const rows = rowsFor(settings.script)
-  const kanaMap = kanaToPokemonMap(POKEMON)
   const firstIncomplete = rows.findIndex((row) => row.some(([c]) => progress[c]?.status !== 'mastered'))
 
   const startRow = (rowIndex: number) => {
@@ -29,12 +42,7 @@ export function RutasScreen({ settings, onPractice }: RutasScreenProps) {
     const target = row.find(([c]) => progress[c]?.status !== 'mastered') ?? row[0]
     const kana = getKana(target[0])
     if (!kana) return
-    const rewards = new Set<number>()
-    for (const [c] of row) {
-      for (const id of kanaMap.get(toKatakana(c)) ?? []) rewards.add(id)
-    }
-    const firstReward = [...rewards].sort((a, b) => a - b).map((id) => byId(id))[0]
-    onPractice({ kana, pokemon: firstReward })
+    onPractice({ kana, pokemon: rewardsForRow(row)[0] })
   }
 
   return (
@@ -42,30 +50,27 @@ export function RutasScreen({ settings, onPractice }: RutasScreenProps) {
       <h2>Rutas · {settings.script === 'hiragana' ? 'Hiragana' : 'Katakana'}</h2>
       <p className="pokedex-sub">Cada ruta enseña una fila de kana. Al completarla, sus Pokémon pueden capturarse.</p>
       {rows.map((row, i) => {
-        const status = i < firstIncomplete ? 'done' : i === firstIncomplete ? 'active' : 'locked'
-        const rewards = new Set<number>()
-        for (const [c] of row) {
-          for (const id of kanaMap.get(toKatakana(c)) ?? []) rewards.add(id)
-        }
-        const rewardPokemon = [...rewards].sort((a, b) => a - b).slice(0, 3).map((id) => byId(id))
+        const status =
+          firstIncomplete === -1 || i < firstIncomplete ? 'done' : i === firstIncomplete ? 'active' : 'locked'
+        const rewardPokemon = rewardsForRow(row).slice(0, 3)
         return (
           <div key={row.map(([c]) => c).join('')} className={`route-card route-${status}`}>
             <div className="route-title">
               <strong>Ruta {i + 1} — {row.map(([c]) => c).join(' ')}</strong>
               {status === 'done' && <span className="route-status-done">✓ hecha</span>}
               {status === 'active' && <span className="route-status-active">En curso</span>}
-              {status === 'locked' && <span className="route-status-locked">🔒</span>}
+              {status === 'locked' && <span className="route-status-locked" aria-label="Bloqueada">🔒</span>}
             </div>
             <div className="route-kana">
               {row.map(([c]) => {
                 const p = progress[c]
-                const cls = p?.status === 'mastered' ? 'chip-mastered' : status === 'active' && !p ? 'chip-current' : 'chip-locked'
+                const cls = p?.status === 'mastered' ? 'chip-mastered' : status === 'active' ? 'chip-current' : 'chip-locked'
                 return <span key={c} className={`kana-chip ${cls}`}>{c}</span>
               })}
             </div>
             {rewardPokemon.length > 0 && (
               <div className="route-rewards">
-                Recompensa: {rewardPokemon.filter(Boolean).map((p) => `${p!.nameJP} (${p!.nameOccidental})`).join(', ')}
+                Recompensa: {rewardPokemon.map((p) => `${p.nameJP} (${p.nameOccidental})`).join(', ')}
               </div>
             )}
             {status === 'active' && (
