@@ -87,4 +87,11 @@ describe('ReviewScreen', () => {
     render(<ReviewScreen settings={DEFAULT_SETTINGS} onPractice={() => {}} />)
     expect(await screen.findAllByRole('button')).toHaveLength(30)
   })
+
+  it('oculta el romaji si el ajuste está desactivado', async () => {
+    await saveProgress({ 'い': entry('い', 20, 1) })
+    render(<ReviewScreen settings={{ ...DEFAULT_SETTINGS, romaji: false }} onPractice={() => {}} />)
+    expect(await screen.findByText('20/100')).toBeInTheDocument()
+    expect(screen.queryByText(/\(i\)/)).not.toBeInTheDocument()
+  })
 })

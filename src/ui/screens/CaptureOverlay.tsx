@@ -1,15 +1,31 @@
+import { useEffect, useState } from 'react'
 import type { PokemonData } from '../../data/pokemon'
 import { Sprite } from '../Sprite'
-import { speak } from '../../audio/tts'
+import { speak, ttsAvailable } from '../../audio/tts'
+import type { Settings } from '../../state/settings'
 
 interface CaptureOverlayProps {
   pokemon: PokemonData
   count: number
+  settings: Settings
   onNext(): void
   onClose(): void
 }
 
-export function CaptureOverlay({ pokemon, count, onNext, onClose }: CaptureOverlayProps) {
+export function CaptureOverlay({ pokemon, count, settings, onNext, onClose }: CaptureOverlayProps) {
+  const [ttsState, setTtsState] = useState<'checking' | 'ok' | 'unavailable'>('checking')
+
+  useEffect(() => {
+    if (!settings.audio) return
+    let cancelled = false
+    void ttsAvailable().then((ok) => {
+      if (!cancelled) setTtsState(ok ? 'ok' : 'unavailable')
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [settings.audio])
+
   return (
     <div className="capture-overlay">
       <div
@@ -25,10 +41,15 @@ export function CaptureOverlay({ pokemon, count, onNext, onClose }: CaptureOverl
         <Sprite src={pokemon.artworkUrl} alt={pokemon.nameOccidental} className="capture-artwork" />
         <div className="capture-name" id="capture-title">¡{pokemon.nameJP} capturado!</div>
         <div className="capture-sub">
-          {pokemon.nameJPromaji} · {pokemon.nameOccidental}
+          {settings.romaji ? `${pokemon.nameJPromaji} · ${pokemon.nameOccidental}` : pokemon.nameOccidental}
         </div>
         {count > 1 && <div className="capture-sub">{count} Pokémon nuevos</div>}
-        <button type="button" className="btn" onClick={() => speak(pokemon.nameJP)}>🔉 {pokemon.nameJP}</button>
+        {settings.audio && ttsState === 'ok' && (
+          <button type="button" className="btn" onClick={() => speak(pokemon.nameJP)}>🔉 {pokemon.nameJP}</button>
+        )}
+        {settings.audio && ttsState === 'unavailable' && (
+          <div className="capture-sub">Voz japonesa no disponible</div>
+        )}
         <div className="btn-group" style={{ marginTop: 12 }}>
           {count > 1 ? (
             <button type="button" className="btn btn-primary" autoFocus onClick={onNext}>Siguiente captura →</button>

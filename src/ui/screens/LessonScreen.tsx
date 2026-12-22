@@ -27,7 +27,11 @@ interface LessonScreenProps {
 type Mode = 'guided' | 'free'
 
 export function LessonScreen({ target, settings, onClose, onCaught }: LessonScreenProps) {
-  const { kana, pokemon } = target
+  const { pokemon } = target
+  const queue = target.kanaQueue ?? [target.kana]
+  const [step, setStep] = useState(0)
+  const kana = queue[step] ?? target.kana
+  const isNamePractice = Boolean(target.kanaQueue)
   const canvasRef = useRef<WritingCanvasHandle>(null)
   const skipEvalRef = useRef(false)
   const busyRef = useRef(false)
@@ -48,6 +52,10 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
       cancelled = true
     }
   }, [settings.audio])
+  const retryTts = () => {
+    if (!settings.audio || ttsState !== 'unavailable') return
+    void ttsAvailable().then((ok) => setTtsState(ok ? 'ok' : 'unavailable'))
+  }
   const [busy, setBusy] = useState(false)
 
   const reset = () => {
@@ -124,6 +132,7 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
       const next = recordAttempt(prev, kana.id, result.score, mode === 'free' ? 'free' : 'guided')
       progress[kana.id] = next
       await saveProgress(progress)
+      const counted = result.score >= CALIBRATION.MASTERY_SCORE
       if (isMastered(next)) {
         const mastered = masteredKanaIds(progress)
         const pokedex = await loadPokedex()
@@ -140,8 +149,25 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
           onClose()
           return
         }
+        if (step < queue.length - 1) {
+          const nextKana = queue[step + 1]
+          setStep(step + 1)
+          reset()
+          setMessage(`¡${kana.id} dominado! Siguiente: ${nextKana.id}`)
+          return
+        }
+        if (isNamePractice) {
+          onClose()
+          return
+        }
+        reset()
+        setMessage('¡Kana dominado! Ya puedes volver.')
+        return
       }
-      onClose()
+      const needed = mode === 'free' ? CALIBRATION.MASTERY_FREE_ATTEMPTS : CALIBRATION.MASTERY_GUIDED_ATTEMPTS
+      const done = mode === 'free' ? next.freeAttempts : next.guidedAttempts
+      reset()
+      setMessage(counted ? `Intento válido ${done}/${needed}. ¡Sigue practicando!` : 'Nota mínima: 80. ¡Reintenta!')
     } finally {
       busyRef.current = false
       setBusy(false)
@@ -151,10 +177,10 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
   const nameKana = pokemon ? [...new Set(normalizeNameToBaseKana(pokemon.nameJP))] : []
 
   return (
-    <div className="screen lesson">
+    <div className="screen lesson" onPointerDown={retryTts}>
       <header className="lesson-header">
         <button type="button" className="btn" onClick={onClose}>← Volver</button>
-        <h2>{pokemon ? `Misión: capturar ${pokemon.nameJP}` : `Lección: ${kana.id}`}</h2>
+        <h2>{pokemon ? (isNamePractice ? `Practicar nombre de ${pokemon.nameJP}` : `Misión: capturar ${pokemon.nameJP}`) : `Lección: ${kana.id}`}</h2>
       </header>
 
       {pokemon && (
@@ -215,7 +241,7 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
           )}
           <div className="btn-group">
             <button type="button" className="btn" onClick={reset}>Reintentar</button>
-            <button type="button" className="btn btn-danger" disabled={busy} onClick={() => void commit()}>¡Capturar! →</button>
+            <button type="button" className="btn btn-danger" disabled={busy} onClick={() => void commit()}>Continuar →</button>
           </div>
         </div>
       )}

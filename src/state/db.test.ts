@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { loadProgress, saveProgress, loadPokedex, savePokedex, loadSettings, saveSettings } from './db'
 import { DEFAULT_SETTINGS } from './settings'
 import type { KanaProgress } from './progress'
@@ -27,5 +27,13 @@ describe('db (respaldo localStorage sin IndexedDB)', () => {
     expect(await loadSettings()).toBeUndefined()
     await saveSettings(DEFAULT_SETTINGS)
     expect(await loadSettings()).toEqual(DEFAULT_SETTINGS)
+  })
+
+  it('si IndexedDB falla, lee del respaldo localStorage', async () => {
+    localStorage.setItem('kana-progress', JSON.stringify({ 'あ': { kanaId: 'あ', status: 'learning', bestScore: 1, freeAttempts: 0, guidedAttempts: 0, lastPracticed: 1 } }))
+    vi.stubGlobal('indexedDB', { open: () => { throw new Error('sin idb') } })
+    const progress = await loadProgress()
+    vi.unstubAllGlobals()
+    expect(progress['あ']).toBeDefined()
   })
 })

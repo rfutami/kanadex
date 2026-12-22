@@ -36,7 +36,7 @@ describe('RutasScreen', () => {
     await user.click(await screen.findByRole('button', { name: 'Empezar ruta' }))
     expect(onPractice).toHaveBeenCalledWith({
       kana: expect.objectContaining({ id: 'あ' }),
-      pokemon: expect.objectContaining({ id: 2 }),
+      pokemon: expect.objectContaining({ id: 15 }),
     })
   })
 

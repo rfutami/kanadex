@@ -42,7 +42,9 @@ export function RutasScreen({ settings, onPractice }: RutasScreenProps) {
     const target = row.find(([c]) => progress[c]?.status !== 'mastered') ?? row[0]
     const kana = getKana(target[0])
     if (!kana) return
-    onPractice({ kana, pokemon: rewardsForRow(row)[0] })
+    const objectiveId = KANA_MAP.get(toKatakana(target[0]))?.[0]
+    const pokemon = objectiveId !== undefined ? byId(objectiveId) : undefined
+    onPractice({ kana, pokemon })
   }
 
   return (

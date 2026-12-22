@@ -43,6 +43,7 @@ export default function App() {
         key={caughtQueue[0].id}
         pokemon={caughtQueue[0]}
         count={caughtQueue.length}
+        settings={settings}
         onNext={() => setCaughtQueue((q) => q.slice(1))}
         onClose={() => {
           setCaughtQueue([])

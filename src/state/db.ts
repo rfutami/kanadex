@@ -17,16 +17,18 @@ function hasIndexedDb(): boolean {
 async function readValue<T>(key: string): Promise<T | undefined> {
   if (hasIndexedDb()) {
     try {
-      return await get<T>(key)
+      const value = await get<T>(key)
+      if (value !== undefined) return value
     } catch {
       /* usar respaldo */
     }
   }
+  if (memory.has(key)) return memory.get(key) as T
   try {
     const raw = localStorage.getItem(key)
     return raw === null ? undefined : (JSON.parse(raw) as T)
   } catch {
-    return memory.get(key) as T | undefined
+    return undefined
   }
 }
 
@@ -34,6 +36,7 @@ async function writeValue<T>(key: string, value: T): Promise<void> {
   if (hasIndexedDb()) {
     try {
       await set(key, value)
+      memory.delete(key)
       return
     } catch {
       /* usar respaldo */
@@ -41,6 +44,7 @@ async function writeValue<T>(key: string, value: T): Promise<void> {
   }
   try {
     localStorage.setItem(key, JSON.stringify(value))
+    memory.delete(key)
   } catch {
     memory.set(key, value)
   }

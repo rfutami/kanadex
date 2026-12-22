@@ -62,7 +62,7 @@ export function ReviewScreen({ settings, onPractice }: ReviewScreenProps) {
           >
             <span className="review-kana">{char}</span>
             <span className="review-romaji">
-              ({romajiOf(char)}) — <span className="review-score">{entry!.bestScore}/100</span>
+              {settings.romaji ? `(${romajiOf(char)}) — ` : ''}<span className="review-score">{entry!.bestScore}/100</span>
             </span>
           </button>
         ))}

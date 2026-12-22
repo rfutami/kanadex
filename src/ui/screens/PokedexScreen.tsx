@@ -9,7 +9,8 @@ import type { Settings } from '../../state/settings'
 import { Sprite } from '../Sprite'
 import type { LessonTarget } from '../types'
 import { getKana } from '../../data/kana-data'
-import { normalizeNameToBaseKana } from '../../data/kana'
+import { normalizeNameToBaseKana, toHiragana, toKatakana } from '../../data/kana'
+import type { KanaData } from '../../engine/types'
 
 interface PokedexScreenProps {
   settings: Settings
@@ -27,10 +28,20 @@ export function PokedexScreen({ settings, onPractice }: PokedexScreenProps) {
   const mastered = masteredKanaIds(progress)
   const caughtCount = POKEMON.filter((p) => isPokemonCaught(p, mastered)).length
 
-  const startPractice = (p: PokemonData) => {
+  const toScript = (k: string) => (settings.script === 'hiragana' ? toHiragana(k) : toKatakana(k))
+
+  const startPractice = (p: PokemonData, fullName = false) => {
     const remaining = remainingKanaForPokemon(p, mastered)
+    if (fullName) {
+      const chars = [...new Set(normalizeNameToBaseKana(p.nameJP))].map(toScript)
+      const queue = chars
+        .map((c) => getKana(c))
+        .filter((k): k is KanaData => k !== undefined)
+      if (queue.length > 0) onPractice({ kana: queue[0], pokemon: p, kanaQueue: queue })
+      return
+    }
     const nextKana = remaining[0] ?? normalizeNameToBaseKana(p.nameJP)[0]
-    const kana = nextKana ? getKana(nextKana) : undefined
+    const kana = nextKana ? getKana(toScript(nextKana)) : undefined
     if (kana) onPractice({ kana, pokemon: p })
   }
 
@@ -90,7 +101,7 @@ export function PokedexScreen({ settings, onPractice }: PokedexScreenProps) {
                 type="button"
                 className="btn btn-primary"
                 autoFocus
-                onClick={() => { setDetail(null); startPractice(detail) }}
+                onClick={() => { setDetail(null); startPractice(detail, true) }}
               >
                 Practicar nombre
               </button>

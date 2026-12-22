@@ -4,4 +4,5 @@ import type { PokemonData } from '../data/pokemon'
 export interface LessonTarget {
   kana: KanaData
   pokemon?: PokemonData
+  kanaQueue?: KanaData[]
 }

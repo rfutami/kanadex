@@ -129,6 +129,9 @@ button.btn-danger { background: var(--red); border-color: var(--red); color: #ff
   border-radius: 12px;
   background: #fff;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .sprite { width: 56px; height: 56px; object-fit: contain; }

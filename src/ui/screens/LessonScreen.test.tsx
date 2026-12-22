@@ -105,7 +105,7 @@ describe('LessonScreen', () => {
     expect(screen.queryByRole('button', { name: 'Completar' })).not.toBeInTheDocument()
   })
 
-  it('en libre evalúa, persiste el intento y llama onClose al capturar', async () => {
+  it('en libre evalúa, persiste el intento y se queda en la lección tras Continuar', async () => {
     const user = userEvent.setup()
     const onClose = vi.fn()
     const kana = getKana('い')!
@@ -116,10 +116,61 @@ describe('LessonScreen', () => {
     drawRefStroke(canvas, 'い', 1)
     await user.click(screen.getByRole('button', { name: 'Terminar' }))
     expect(await screen.findByText(/\/100/)).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: '¡Capturar! →' }))
-    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    await user.click(screen.getByRole('button', { name: 'Continuar →' }))
+    expect(await screen.findByText(/Intento válido 1\/3/)).toBeInTheDocument()
+    expect(onClose).not.toHaveBeenCalled()
+    expect(screen.queryByText(/\/100/)).not.toBeInTheDocument()
     const progress = await loadProgress()
     expect(progress['い']?.freeAttempts).toBe(1)
+  })
+
+  it('en libre una nota baja no cuenta el intento ni cierra la lección', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    const kana = getKana('い')!
+    render(<LessonScreen target={{ kana }} settings={DEFAULT_SETTINGS} onClose={onClose} onCaught={() => {}} />)
+    await user.click(screen.getByRole('button', { name: 'Libre' }))
+    const canvas = getCanvas()
+    drawStroke(canvas, [{ x: 0.05, y: 0.05 }, { x: 0.1, y: 0.1 }])
+    await user.click(screen.getByRole('button', { name: 'Terminar' }))
+    await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
+    expect(await screen.findByText(/Nota mínima: 80/)).toBeInTheDocument()
+    const progress = await loadProgress()
+    expect(progress['い']?.freeAttempts ?? 0).toBe(0)
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('practica el nombre completo por kana y avanza al siguiente hasta cerrar', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    const onCaught = vi.fn()
+    const saved = (kanaId: string): KanaProgress => ({
+      kanaId, status: 'learning', bestScore: 90, freeAttempts: 2, guidedAttempts: 0, lastPracticed: 1,
+    })
+    await saveProgress({ 'ひ': saved('ひ'), 'か': saved('か') })
+    const hira = getKana('ひ')!
+    const ka = getKana('か')!
+    render(
+      <LessonScreen
+        target={{ kana: hira, pokemon: byId(25)!, kanaQueue: [hira, ka] }}
+        settings={DEFAULT_SETTINGS}
+        onClose={onClose}
+        onCaught={onCaught}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Libre' }))
+    const canvas = getCanvas()
+    hira.strokes.forEach((_, i) => drawRefStroke(canvas, 'ひ', i))
+    await user.click(screen.getByRole('button', { name: 'Terminar' }))
+    await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
+    expect(await screen.findByText('¡ひ dominado! Siguiente: か')).toBeInTheDocument()
+    expect(screen.getByText('か', { selector: '.lesson-kana-char' })).toBeInTheDocument()
+    expect(screen.getByText('Practicar nombre de ピカチュウ')).toBeInTheDocument()
+    ka.strokes.forEach((_, i) => drawRefStroke(canvas, 'か', i))
+    await user.click(screen.getByRole('button', { name: 'Terminar' }))
+    await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    expect(onCaught).not.toHaveBeenCalled()
   })
 
   it('al dominar el kana captura el Pokémon pendiente y lo notifica', async () => {
@@ -138,7 +189,7 @@ describe('LessonScreen', () => {
     drawRefStroke(canvas, 'ト', 0)
     drawRefStroke(canvas, 'ト', 1)
     await user.click(screen.getByRole('button', { name: 'Terminar' }))
-    await user.click(await screen.findByRole('button', { name: '¡Capturar! →' }))
+    await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
     await waitFor(() => expect(onCaught).toHaveBeenCalled())
     const caughtList = onCaught.mock.calls[0][0] as { id: number }[]
     expect(caughtList.map((p) => p.id)).toContain(84)

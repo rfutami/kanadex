@@ -41,10 +41,13 @@ describe('PokedexScreen', () => {
     await user.click(screen.getByRole('button', { name: 'Practicar nombre' }))
     expect(onPractice).toHaveBeenCalledWith(
       expect.objectContaining({
-        kana: expect.objectContaining({ id: 'ヒ' }),
+        kana: expect.objectContaining({ id: 'ひ' }),
         pokemon: expect.objectContaining({ id: 25 }),
+        kanaQueue: expect.arrayContaining([expect.objectContaining({ id: 'ひ' })]),
       }),
     )
+    const target = onPractice.mock.calls[0][0] as { kanaQueue: { id: string }[] }
+    expect((target.kanaQueue as { id: string }[]).map((k) => k.id)).toEqual(['ひ', 'か', 'ち', 'ゆ', 'う'])
   })
 
   it('destaca Pokémon a un kana de capturarse y al pulsarlos practica el kana que falta', async () => {
@@ -63,7 +66,7 @@ describe('PokedexScreen', () => {
       await user.click(card)
     }
     const targets = onPractice.mock.calls.map(([t]) => `${(t as { pokemon: { id: number } }).pokemon.id}:${(t as { kana: { id: string } }).kana.id}`)
-    expect(targets).toContain('25:ウ')
+    expect(targets).toContain('25:う')
   })
 
   it('sin progreso, los Pokémon lejanos se muestran como silueta ??? y solo los capturables están activos', async () => {
