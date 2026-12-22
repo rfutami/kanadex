@@ -114,3 +114,32 @@ button.btn-danger { background: var(--red); border-color: var(--red); color: #ff
 }
 
 .empty { color: var(--gray); text-align: center; padding: 24px 0; }
+
+.canvas-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+}
+
+.writing-canvas {
+  width: min(300px, 100%);
+  aspect-ratio: 1;
+  border: 1px dashed var(--gray);
+  border-radius: 12px;
+  background: #fff;
+  touch-action: none;
+}
+
+.sprite { width: 56px; height: 56px; object-fit: contain; }
+
+.sprite-silhouette { filter: brightness(0); opacity: 0.45; }
+
+.sprite-fallback {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fff 0 18%, #212529 19% 40%, #fff 41% 55%, #e03131 56%);
+  border: 2px solid var(--border);
+  display: inline-block;
+}
