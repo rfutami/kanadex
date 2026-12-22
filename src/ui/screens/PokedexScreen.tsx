@@ -71,13 +71,27 @@ export function PokedexScreen({ settings, onPractice }: PokedexScreenProps) {
 
       {detail && (
         <div className="modal-backdrop" onClick={() => setDetail(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pokedex-detail-title"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setDetail(null)
+            }}
+          >
             <Sprite src={detail.artworkUrl} alt={detail.nameOccidental} className="modal-artwork" />
-            <h3>{detail.nameJP}</h3>
+            <h3 id="pokedex-detail-title">{detail.nameJP}</h3>
             {settings.romaji && <p>{detail.nameJPromaji}</p>}
             <p>{detail.nameOccidental}</p>
             <div className="btn-group">
-              <button type="button" className="btn btn-primary" onClick={() => { setDetail(null); startPractice(detail) }}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                autoFocus
+                onClick={() => { setDetail(null); startPractice(detail) }}
+              >
                 Practicar nombre
               </button>
               <button type="button" className="btn" onClick={() => setDetail(null)}>Cerrar</button>
