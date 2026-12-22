@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "icons": "node scripts/generate-icons.mjs",
     "build:data": "node scripts/fetch-kanjivg.mjs && node scripts/build-kana-data.mjs && node scripts/fetch-pokemon.mjs && node scripts/build-pokemon-data.mjs"
   },
   "dependencies": {
