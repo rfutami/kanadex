@@ -216,3 +216,42 @@ button.btn-danger { background: var(--red); border-color: var(--red); color: #ff
 }
 
 .modal-artwork { width: 140px; height: 140px; margin: 0 auto; display: block; }
+
+.route-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.route-active { border: 2px solid var(--blue); background: #e7f5ff; }
+
+.route-done { background: #fff9db; border-color: var(--yellow); }
+
+.route-locked { opacity: 0.6; }
+
+.route-title { display: flex; justify-content: space-between; align-items: center; }
+
+.route-status-done { color: var(--green); font-size: 13px; font-weight: 700; }
+
+.route-status-active { color: var(--blue); font-size: 13px; font-weight: 700; }
+
+.route-kana { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.kana-chip {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 16px;
+  background: #fff;
+}
+
+.chip-mastered { background: #d3f9d8; border-color: var(--green); }
+
+.chip-current { border: 2px solid var(--orange); }
+
+.chip-locked { color: var(--gray); }
+
+.route-rewards { font-size: 12px; color: var(--gray); }
