@@ -76,12 +76,12 @@ Los umbrales viven en una constante de calibración ajustable tras pruebas reale
 
 Mobile-first, 4 pantallas con tab bar inferior (Pokédex, Rutas, Repaso, Ajustes):
 
-1. **Pokédex (home):** header rojo con contador "N / 151"; grid 3 columnas con sprites reales; capturados con nombre, no capturados como silueta negra y nombre oculto; capturables destacados con borde azul y "X kana restantes".
-2. **Lección (misión):** cabecera "Misión: capturar X"; tarjeta con artwork oficial grande del Pokémon, su nombre en katakana con el kana objetivo resaltado, romaji (opcional); chips de los kana del nombre mostrando progreso; canvas de práctica debajo; botón "¡Capturar!".
+1. **Pokédex (home):** header rojo con contador "N / 151"; grid 3 columnas con sprites reales; capturados con nombre en katakana + nombre occidental (ej. Bulbasaur), no capturados como silueta negra y nombres ocultos; capturables destacados con borde azul y "X kana restantes". Al tocar un Pokémon capturado, ficha de detalle con ambos nombres (katakana, romaji japonés, occidental) y botón para practicar su nombre completo.
+2. **Lección (misión):** cabecera "Misión: capturar X"; tarjeta con artwork oficial grande del Pokémon, su nombre en katakana con el kana objetivo resaltado, y debajo los dos nombres: el japonés romanizado (ej. Fushigidane) y el occidental (ej. Bulbasaur) — el occidental siempre visible para que el niño reconozca al Pokémon; el romaji japonés se oculta con el ajuste de romaji; chips de los kana del nombre mostrando progreso; canvas de práctica debajo; botón "¡Capturar!".
 3. **Celebración de captura:** artwork en círculo, "¡ピカチュウ capturado!", contador del Pokédex, botones "Ver Pokédex" / "Siguiente misión".
 4. **Rutas:** lista de rutas (filas de kana) con estado (hecha / en progreso / bloqueada) y los Pokémon de recompensa de cada una.
 
-**Ajustes:** romaji on/off, orden de trazos on/off, audio on/off, severidad (modo niño más permisivo / adulto estricto), script activo (hiragana/katakana).
+**Ajustes:** romaji on/off (afecta al romaji japonés; el nombre occidental del Pokémon permanece visible), orden de trazos on/off, audio on/off, severidad (modo niño más permisivo / adulto estricto), script activo (hiragana/katakana).
 
 **Imágenes reales:** sprites y artwork oficial vía PokéAPI (raw.githubusercontent.com/PokeAPI/sprites), cacheados por el service worker para offline.
 
@@ -89,7 +89,7 @@ Mobile-first, 4 pantallas con tab bar inferior (Pokédex, Rutas, Repaso, Ajustes
 
 ### Datos embebidos (build time)
 - `kana-data.json`: 92 kana generados desde KanjiVG (trayectorias SVG → puntos normalizados, nº de trazos, orden, romaji, lectura).
-- `pokemon-gen1.json`: 151 Pokémon { id, nombreJP, nombreEN, romaji, spriteURL, artworkURL }. Diseñado extensible a más generaciones.
+- `pokemon-data.json`: 151 Pokémon de Gen 1 { id, generación, nombreJP, nombreJP-romaji, nombreOccidental, spriteURL, artworkURL }. Los nombres se muestran siempre como par: japonés romanizado + occidental (ej. フシギダネ → Fushigidane · Bulbasaur).
 - Relación kana↔Pokémon: derivada automáticamente (Pokémon cuyo nombre contiene el kana).
 
 ### Flujo en runtime
@@ -120,8 +120,14 @@ El service worker cachea sprites/artwork en Cache API al primer uso; la app func
 - **Componentes:** smoke tests de las 4 pantallas con Testing Library.
 - **Calibración:** los umbrales del motor se ajustan tras probar en móvil real (dedo) y escritorio (ratón).
 
-## 8. Notas legales y de alcance
+## 8. Notas legales, de alcance y extensibilidad
 
 - Uso personal (el usuario y sus hijos), no comercial: se usan imágenes y nombres de Pokémon oficiales vía PokéAPI.
 - KanjiVG: CC BY-SA 3.0 (atribución en créditos de la app).
-- Fuera de alcance (v1): kanji, cuentas/sincronización, más generaciones (el modelo de datos queda preparado), ranking/redes sociales, multijugador.
+- Fuera de alcance (v1): kanji, cuentas/sincronización, ranking/redes sociales, multijugador.
+
+### Extensibilidad a más generaciones
+- `pokemon-data.json` incluye el campo `generación`; añadir generaciones es añadir entradas al JSON (los datos de Gen 1+ vienen de PokéAPI con el mismo esquema de URLs).
+- Toda la lógica (captura por kana del nombre, silueta, relación kana↔Pokémon) es genérica por nombre, sin hardcodear Pokémon concretos.
+- Las rutas se calculan desde los datos (filas gojūon), no están fijas en código.
+- El Pokédex mostrará el total de la generación activa (v1: 151); una futura UI podrá filtrar por generación.
