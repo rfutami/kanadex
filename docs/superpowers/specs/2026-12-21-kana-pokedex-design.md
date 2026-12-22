@@ -91,6 +91,7 @@ Mobile-first, 4 pantallas con tab bar inferior (Pokédex, Rutas, Repaso, Ajustes
 - `kana-data.json`: 92 kana generados desde KanjiVG (trayectorias SVG → puntos normalizados, nº de trazos, orden, romaji, lectura).
 - `pokemon-data.json`: 151 Pokémon de Gen 1 { id, generación, nombreJP, nombreJP-romaji, nombreOccidental, spriteURL, artworkURL }. Los nombres se muestran siempre como par: japonés romanizado + occidental (ej. フシギダネ → Fushigidane · Bulbasaur).
 - Relación kana↔Pokémon: derivada automáticamente (Pokémon cuyo nombre contiene el kana).
+- Equivalencia entre silabarios: los nombres de Pokémon están en katakana; para la captura, dominar un kana en hiragana cuenta como su equivalente katakana (p. ej. あ ≡ ア). El progreso se guarda por silabario (あ y ア son entradas distintas) y se canoniza a katakana al derivar capturas (`masteredKanaIds` en `state/progress`).
 
 ### Flujo en runtime
 ```
