@@ -1,0 +1,13 @@
+export const CALIBRATION = {
+  RESAMPLE_N: 40,
+  SMOOTH_WINDOW: 3,
+  SHAPE_TOLERANCE_FRACTION: 0.25,
+  CANVAS_SIZE: 300,
+  MASTERY_SCORE: 80,
+  MASTERY_FREE_ATTEMPTS: 3,
+  MASTERY_GUIDED_ATTEMPTS: 5,
+  GUIDED_STROKE_PASS: 60,
+  SEVERITY_MULTIPLIER: { child: 1.18, adult: 1 } as const,
+  WEIGHTS: { shape: 0.556, direction: 0.222, position: 0.222 } as const,
+  ORDER_FRACTION: 0.1,
+} as const
