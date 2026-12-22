@@ -1,5 +1,6 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { PokedexScreen } from './PokedexScreen'
 import { saveProgress } from '../../state/db'
 import { DEFAULT_SETTINGS } from '../../state/settings'
@@ -26,5 +27,19 @@ describe('PokedexScreen', () => {
     render(<PokedexScreen settings={DEFAULT_SETTINGS} onPractice={() => {}} />)
     expect(await screen.findByText(/1 \/ 151/)).toBeInTheDocument()
     expect(screen.getByText('ピカチュウ')).toBeInTheDocument()
+  })
+
+  it('la ficha de un Pokémon capturado permite practicar su nombre con kana base', async () => {
+    const user = userEvent.setup()
+    const onPractice = vi.fn()
+    await saveProgress({
+      'ひ': mastered('ひ'), 'か': mastered('か'), 'ち': mastered('ち'), 'ゆ': mastered('ゆ'), 'う': mastered('う'),
+    })
+    render(<PokedexScreen settings={DEFAULT_SETTINGS} onPractice={onPractice} />)
+    await user.click(await screen.findByRole('button', { name: /ピカチュウ/ }))
+    await user.click(screen.getByRole('button', { name: 'Practicar nombre' }))
+    expect(onPractice).toHaveBeenCalledWith(
+      expect.objectContaining({ kana: expect.objectContaining({ id: 'ヒ' }) }),
+    )
   })
 })

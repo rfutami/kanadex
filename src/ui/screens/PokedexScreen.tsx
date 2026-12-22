@@ -9,6 +9,7 @@ import type { Settings } from '../../state/settings'
 import { Sprite } from '../Sprite'
 import type { LessonTarget } from '../types'
 import { getKana } from '../../data/kana-data'
+import { normalizeNameToBaseKana } from '../../data/kana'
 
 interface PokedexScreenProps {
   settings: Settings
@@ -28,7 +29,8 @@ export function PokedexScreen({ settings, onPractice }: PokedexScreenProps) {
 
   const startPractice = (p: PokemonData) => {
     const remaining = remainingKanaForPokemon(p, mastered)
-    const kana = remaining.length > 0 ? getKana(remaining[0]) : getKana(p.nameJP[0])
+    const nextKana = remaining[0] ?? normalizeNameToBaseKana(p.nameJP)[0]
+    const kana = nextKana ? getKana(nextKana) : undefined
     if (kana) onPractice({ kana, pokemon: p })
   }
 
