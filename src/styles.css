@@ -143,3 +143,76 @@ button.btn-danger { background: var(--red); border-color: var(--red); color: #ff
   border: 2px solid var(--border);
   display: inline-block;
 }
+
+.pokedex-header { display: flex; align-items: center; justify-content: space-between; }
+
+.pokedex-count {
+  background: var(--red);
+  color: #fff;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pokedex-sub { color: var(--gray); font-size: 13px; }
+
+.pokedex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.pokemon-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  background: var(--light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pokemon-card:disabled { cursor: default; opacity: 0.9; }
+
+.pokemon-card-caught { background: #fff9db; border-color: var(--yellow); }
+
+.pokemon-card-catchable { background: #e7f5ff; border: 2px solid var(--blue); }
+
+.pokemon-name { font-size: 12px; }
+
+.pokemon-sub { font-size: 10px; color: var(--gray); }
+
+.badge {
+  background: var(--blue);
+  color: #fff;
+  font-size: 9px;
+  border-radius: 8px;
+  padding: 2px 6px;
+  font-weight: 700;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+}
+
+.modal-artwork { width: 140px; height: 140px; margin: 0 auto; display: block; }
