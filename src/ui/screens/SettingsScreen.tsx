@@ -42,6 +42,9 @@ export function SettingsScreen({ settings, onChange }: SettingsScreenProps) {
         </select>
       </label>
       <p className="pokedex-sub">El nombre occidental del Pokémon permanece siempre visible.</p>
+      <p className="pokedex-sub">
+        Créditos: trazos de KanjiVG (CC BY-SA 3.0, kanjivg.tagaini.net) · sprites de PokéAPI
+      </p>
     </div>
   )
 }

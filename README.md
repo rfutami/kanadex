@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+# KanaDex
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+PWA para aprender a escribir hiragana y katakana dibujando en pantalla, capturando los 151 Pokémon de Gen 1 al dominar los kana de sus nombres.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run build:data   # genera kana-data.json y pokemon-data.json (requiere red la primera vez)
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Verificación
+
+```bash
+npm test             # vitest
+npm run lint         # oxlint
+npm run build        # typecheck + build PWA
+```
+
+## Uso en móvil
+
+Con `npm run build && npx vite preview`, abre la URL en el móvil y usa "Añadir a pantalla de inicio" para instalarla como app. El service worker cachea los sprites de PokeAPI para uso offline.
+
+## Fuentes de datos
+
+- Trazos: KanjiVG (CC BY-SA 3.0, https://kanjivg.tagaini.net/) — atribución también visible en la pantalla de Ajustes de la app
+- Pokémon: PokéAPI (https://pokeapi.co/) — sprites de https://github.com/PokeAPI/sprites
+- Fuentes de los iconos: SVG propio (pokeball) generado con `npm run icons`
+
+Uso personal y educativo, sin fines comerciales.

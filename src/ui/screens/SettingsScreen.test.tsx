@@ -31,5 +31,6 @@ describe('SettingsScreen', () => {
     expect(screen.getByLabelText('Silabario')).toHaveValue('katakana')
     expect(screen.getByLabelText('Severidad')).toHaveValue('child')
     expect(screen.getByLabelText('Audio')).not.toBeChecked()
+    expect(screen.getByText(/KanjiVG/)).toBeInTheDocument()
   })
 })
