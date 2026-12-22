@@ -113,7 +113,7 @@ El service worker cachea sprites/artwork en Cache API al primer uso; la app func
 - **Sin red / imágenes:** fallback pokeball; la app nunca bloquea la práctica por falta de imágenes.
 - **Canvas táctil:** Pointer Events con `touch-action: none` para evitar scroll; un solo puntero activo (rechazo de palma); lienzo responsive.
 - **TTS:** Web Speech API con `lang="ja-JP"`; si no hay voz japonesa disponible, el botón de audio se oculta con aviso.
-- **IndexedDB no disponible:** la app funciona en modo sesión (sin persistencia) con aviso.
+- **IndexedDB no disponible:** la app usa `localStorage` como respaldo (y memoria como último recurso) para que la práctica nunca se bloquee.
 
 ## 7. Testing
 
