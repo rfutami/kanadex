@@ -10,8 +10,10 @@ export interface PokemonData {
   generation: number
 }
 
-export const POKEMON: PokemonData[] = (raw as { pokemon: PokemonData[] }).pokemon
+export const POKEMON: readonly PokemonData[] = (raw as { pokemon: PokemonData[] }).pokemon
+
+const BY_ID = new Map(POKEMON.map((p) => [p.id, p]))
 
 export function byId(id: number): PokemonData | undefined {
-  return POKEMON.find((p) => p.id === id)
+  return BY_ID.get(id)
 }

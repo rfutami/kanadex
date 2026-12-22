@@ -33,11 +33,37 @@ const DAKUON: Record<string, string> = {
   'バ': 'ハ', 'ビ': 'ヒ', 'ブ': 'フ', 'ベ': 'ヘ', 'ボ': 'ホ',
   'パ': 'ハ', 'ピ': 'ヒ', 'プ': 'フ', 'ペ': 'ヘ', 'ポ': 'ホ',
   'ヴ': 'ウ',
+  'が': 'か', 'ぎ': 'き', 'ぐ': 'く', 'げ': 'け', 'ご': 'こ',
+  'ざ': 'さ', 'じ': 'し', 'ず': 'す', 'ぜ': 'せ', 'ぞ': 'そ',
+  'だ': 'た', 'ぢ': 'ち', 'づ': 'つ', 'で': 'て', 'ど': 'と',
+  'ば': 'は', 'び': 'ひ', 'ぶ': 'ふ', 'べ': 'へ', 'ぼ': 'ほ',
+  'ぱ': 'は', 'ぴ': 'ひ', 'ぷ': 'ふ', 'ぺ': 'へ', 'ぽ': 'ほ',
+  'ゔ': 'う',
 }
 
 const SMALL: Record<string, string> = {
   'ァ': 'ア', 'ィ': 'イ', 'ゥ': 'ウ', 'ェ': 'エ', 'ォ': 'オ',
   'ャ': 'ヤ', 'ュ': 'ユ', 'ョ': 'ヨ', 'ッ': 'ツ', 'ヮ': 'ワ',
+  'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': 'お',
+  'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'っ': 'つ', 'ゎ': 'わ',
+}
+
+export function toKatakana(char: string): string {
+  return [...char]
+    .map((ch) => {
+      const code = ch.codePointAt(0) ?? 0
+      return code >= 0x3041 && code <= 0x3096 ? String.fromCodePoint(code + 0x60) : ch
+    })
+    .join('')
+}
+
+export function toHiragana(char: string): string {
+  return [...char]
+    .map((ch) => {
+      const code = ch.codePointAt(0) ?? 0
+      return code >= 0x30a1 && code <= 0x30f6 ? String.fromCodePoint(code - 0x60) : ch
+    })
+    .join('')
 }
 
 export function rowsFor(script: Script) {
@@ -69,7 +95,7 @@ const BASE_SET = new Set([
 
 export function normalizeNameToBaseKana(name: string): string[] {
   const out: string[] = []
-  for (const ch of [...name]) {
+  for (const ch of [...name.normalize('NFC')]) {
     if (!BASE_SET.has(ch)) continue
     out.push(DAKUON[ch] ?? SMALL[ch] ?? ch)
   }

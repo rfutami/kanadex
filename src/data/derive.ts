@@ -1,7 +1,7 @@
 import { normalizeNameToBaseKana } from './kana'
 import type { PokemonData } from './pokemon'
 
-export function kanaToPokemonMap(pokemon: PokemonData[]): Map<string, number[]> {
+export function kanaToPokemonMap(pokemon: readonly PokemonData[]): Map<string, number[]> {
   const map = new Map<string, number[]>()
   for (const p of pokemon) {
     const seen = new Set<string>()
@@ -22,5 +22,6 @@ export function remainingKanaForPokemon(pokemon: PokemonData, masteredIds: Set<s
 }
 
 export function isPokemonCaught(pokemon: PokemonData, masteredIds: Set<string>): boolean {
-  return remainingKanaForPokemon(pokemon, masteredIds).length === 0
+  const nameKana = [...new Set(normalizeNameToBaseKana(pokemon.nameJP))]
+  return nameKana.length > 0 && nameKana.every((k) => masteredIds.has(k))
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { rowsFor, romajiOf, normalizeNameToBaseKana, allKanaChars } from './kana'
+import { rowsFor, romajiOf, normalizeNameToBaseKana, allKanaChars, toKatakana, toHiragana } from './kana'
 
 describe('rowsFor', () => {
   it('hiragana tiene 10 filas y 46 kana', () => {
@@ -28,12 +28,28 @@ describe('normalizeNameToBaseKana', () => {
     expect(normalizeNameToBaseKana('ピカチュウ')).toEqual(['ヒ', 'カ', 'チ', 'ユ', 'ウ'])
   })
 
-  it('combina dígrafos (kana pequeño) en su kana base', () => {
+  it('convierte kana pequeño a su kana base', () => {
     expect(normalizeNameToBaseKana('キャタピー')).toEqual(['キ', 'ヤ', 'タ', 'ヒ'])
   })
 
   it('ignora caracteres no-kana como ー y ・', () => {
     expect(normalizeNameToBaseKana('バリヤード')).toEqual(['ハ', 'リ', 'ヤ', 'ト'])
+  })
+
+  it('normaliza hiragana con dakuten y kana pequeño', () => {
+    expect(normalizeNameToBaseKana('がっこう')).toEqual(['か', 'つ', 'こ', 'う'])
+    expect(normalizeNameToBaseKana('きゃ')).toEqual(['き', 'や'])
+  })
+})
+
+describe('toKatakana / toHiragana', () => {
+  it('convierte entre silabarios y deja intacto lo demás', () => {
+    expect(toKatakana('あ')).toBe('ア')
+    expect(toKatakana('ん')).toBe('ン')
+    expect(toKatakana('カ')).toBe('カ')
+    expect(toKatakana('ー')).toBe('ー')
+    expect(toHiragana('ア')).toBe('あ')
+    expect(toHiragana('ン')).toBe('ん')
   })
 })
 
