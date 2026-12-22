@@ -1,4 +1,4 @@
-import { mkdir, writeFile, access } from 'node:fs/promises'
+import { mkdir, writeFile, access, rename } from 'node:fs/promises'
 import path from 'node:path'
 import { ALL } from './codepoints.mjs'
 
@@ -16,7 +16,9 @@ for (const [code] of ALL) {
   const url = `${BASE}/${code.padStart(5, '0')}.svg`
   const res = await fetch(url)
   if (!res.ok) throw new Error(`HTTP ${res.status} en ${url}`)
-  await writeFile(file, await res.text())
+  const tmpFile = `${file}.tmp`
+  await writeFile(tmpFile, await res.text())
+  await rename(tmpFile, file)
   await new Promise((r) => setTimeout(r, 150))
   console.log(`descargado ${code}.svg`)
 }

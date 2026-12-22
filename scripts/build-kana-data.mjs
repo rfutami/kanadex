@@ -1,13 +1,14 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { pointsOnBezierCurves } from 'points-on-curve'
 import { ALL } from './codepoints.mjs'
 
 const IN_DIR = 'data-source/kanjivg'
 const OUT_FILE = 'src/data/generated/kana-data.json'
-const SAMPLE_N = 60
+export const SAMPLE_N = 60
 
-function resample(points, n) {
+export function resample(points, n) {
   if (points.length < 2) return points.length === 1 ? Array(n).fill(points[0]) : []
   const dists = [0]
   let total = 0
@@ -31,8 +32,40 @@ function resample(points, n) {
   return out
 }
 
-function pointsOnCurve(d) {
-  const tokens = d.match(/[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?|[a-zA-Z]/g) ?? []
+function tokenizePath(d) {
+  if (typeof d !== 'string' || d.trim() === '') {
+    throw new Error('Path SVG inválido: se esperaba una cadena no vacía')
+  }
+  const tokens = []
+  let pos = 0
+  while (pos < d.length) {
+    while (pos < d.length && (/\s/.test(d[pos]) || d[pos] === ',')) pos++
+    if (pos >= d.length) break
+    const rest = d.slice(pos)
+    const num = /^[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/.exec(rest)
+    if (num) {
+      const next = rest[num[0].length]
+      if (next && /[eE]/.test(next)) {
+        throw new Error(`Número malformado en path SVG: "${rest.slice(0, num[0].length + 1)}"`)
+      }
+      tokens.push(num[0])
+      pos += num[0].length
+      continue
+    }
+    const cmd = /^[a-zA-Z]/.exec(rest)
+    if (cmd) {
+      tokens.push(cmd[0])
+      pos += cmd[0].length
+      continue
+    }
+    throw new Error(`Path SVG inválido cerca de "${rest.slice(0, 20)}"`)
+  }
+  if (tokens.length === 0) throw new Error('Path SVG inválido: sin tokens')
+  return tokens
+}
+
+export function pointsOnCurve(d) {
+  const tokens = tokenizePath(d)
   const subpaths = []
   let sub = null
   let cx = 0, cy = 0, sx = 0, sy = 0
@@ -43,7 +76,18 @@ function pointsOnCurve(d) {
   let i = 0
 
   const isCmd = (t) => /^[a-zA-Z]$/.test(t)
-  const read = () => Number(tokens[i++])
+  const read = () => {
+    const token = tokens[i]
+    if (token === undefined || isCmd(token)) {
+      throw new Error(`Número esperado en path SVG: ${d}`)
+    }
+    const value = Number(token)
+    if (!Number.isFinite(value)) {
+      throw new Error(`Número inválido "${token}" en path SVG`)
+    }
+    i++
+    return value
+  }
   const ensureSub = () => {
     if (!sub) {
       sub = { start: [cx, cy], segments: [] }
@@ -79,6 +123,9 @@ function pointsOnCurve(d) {
     const upper = cmd.toUpperCase()
 
     if (upper === 'M') {
+      if (subpaths.length > 0) {
+        throw new Error('Múltiples subpaths M no soportados en un mismo trazo')
+      }
       const x = read() + (rel ? cx : 0)
       const y = read() + (rel ? cy : 0)
       cx = x
@@ -153,8 +200,12 @@ function pointsOnCurve(d) {
       lastQ = q
       lastC2 = null
     } else if (upper === 'Z') {
-      cx = sx
-      cy = sy
+      if (sub && (cx !== sx || cy !== sy)) {
+        addLine(sx, sy)
+      } else {
+        cx = sx
+        cy = sy
+      }
       sub = null
       cmd = ''
       prev = upper
@@ -163,6 +214,10 @@ function pointsOnCurve(d) {
     } else {
       throw new Error(`Comando SVG no soportado: ${cmd}`)
     }
+  }
+
+  if (subpaths.length === 0) {
+    throw new Error(`Path SVG inválido sin comando M: ${d}`)
   }
 
   const out = []
@@ -178,7 +233,7 @@ function pointsOnCurve(d) {
   return out
 }
 
-function parseSvg(svg) {
+export function parseSvg(svg) {
   const strokes = []
   for (const m of svg.matchAll(/<path\b[^>]*\/>/g)) {
     const tag = m[0]
@@ -190,30 +245,99 @@ function parseSvg(svg) {
   return strokes
 }
 
-const kana = []
-for (const [code, script] of ALL) {
-  const svg = await readFile(path.join(IN_DIR, `${code}.svg`), 'utf8')
-  const vb = /viewBox="([^"]+)"/.exec(svg)
-  const parts = vb ? vb[1].trim().split(/\s+/).map(Number) : [0, 0, 109, 109]
-  const w = parts[2] || 109
-  const h = parts[3] || 109
-  const strokes = []
-  for (const { number, d } of parseSvg(svg)) {
-    const raw = pointsOnCurve(d)
-    const points = resample(raw, SAMPLE_N).map(([x, y]) => [
-      Number((x / w).toFixed(4)),
-      Number((y / h).toFixed(4)),
-    ])
-    strokes.push({ number, points })
+export function validateKana(kana) {
+  if (!Array.isArray(kana)) {
+    throw new Error('Los datos de kana deben ser un array')
   }
-  if (strokes.length === 0) throw new Error(`Sin trazos para ${code}`)
-  kana.push({
-    id: String.fromCodePoint(parseInt(code, 16)),
-    script,
-    strokes: strokes.sort((a, b) => a.number - b.number),
-  })
+  for (const entry of kana) {
+    if (!entry || typeof entry !== 'object') {
+      throw new Error('Entrada de kana inválida')
+    }
+    const { id, script, strokes } = entry
+    if (typeof id !== 'string' || [...id].length !== 1) {
+      throw new Error(`Kana id inválido: ${JSON.stringify(id)}`)
+    }
+    if (script !== 'hiragana' && script !== 'katakana') {
+      throw new Error(`Script inválido para ${id}: ${JSON.stringify(script)}`)
+    }
+    if (!Array.isArray(strokes) || strokes.length < 1) {
+      throw new Error(`El kana ${id} debe tener al menos un trazo`)
+    }
+    const seen = new Set()
+    for (const stroke of strokes) {
+      if (!stroke || typeof stroke !== 'object') {
+        throw new Error(`Trazo inválido en ${id}`)
+      }
+      const { number, points } = stroke
+      if (!Number.isInteger(number) || number < 1) {
+        throw new Error(`Número de trazo inválido en ${id}: ${JSON.stringify(number)}`)
+      }
+      if (seen.has(number)) {
+        throw new Error(`Trazo duplicado ${number} en ${id}`)
+      }
+      seen.add(number)
+      if (!Array.isArray(points) || points.length !== SAMPLE_N) {
+        throw new Error(`El trazo ${number} de ${id} tiene ${Array.isArray(points) ? points.length : 'sin'} puntos; se esperaban ${SAMPLE_N}`)
+      }
+      for (const p of points) {
+        if (!Array.isArray(p) || p.length !== 2) {
+          throw new Error(`Punto inválido en trazo ${number} de ${id}`)
+        }
+        const [x, y] = p
+        for (const value of [x, y]) {
+          if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1) {
+            throw new Error(`Coordenada inválida (${JSON.stringify(x)}, ${JSON.stringify(y)}) en trazo ${number} de ${id}`)
+          }
+        }
+      }
+    }
+    const numbers = [...seen].sort((a, b) => a - b)
+    for (let k = 0; k < numbers.length; k++) {
+      if (numbers[k] !== k + 1) {
+        throw new Error(`Números de trazo no contiguos en ${id}: se esperaba ${k + 1} y se encontró ${numbers[k]}`)
+      }
+    }
+  }
+  return kana
 }
 
-await mkdir('src/data/generated', { recursive: true })
-await writeFile(OUT_FILE, JSON.stringify({ generatedAt: new Date().toISOString(), kana }, null, 2))
-console.log('OK —', kana.length, 'kana escritos en', OUT_FILE)
+export async function buildKanaData() {
+  const kana = []
+  for (const [code, script] of ALL) {
+    const svg = await readFile(path.join(IN_DIR, `${code}.svg`), 'utf8')
+    const vb = /viewBox="([^"]+)"/.exec(svg)
+    const parts = vb ? vb[1].trim().split(/\s+/).map(Number) : [0, 0, 109, 109]
+    if (parts.length !== 4 || parts.some((n) => !Number.isFinite(n))) {
+      throw new Error(`viewBox inválido en ${code}.svg`)
+    }
+    const [minX, minY, vbW, vbH] = parts
+    const w = vbW || 109
+    const h = vbH || 109
+    const strokes = []
+    for (const { number, d } of parseSvg(svg)) {
+      const raw = pointsOnCurve(d)
+      const points = resample(raw, SAMPLE_N).map(([x, y]) => [
+        Number(((x - minX) / w).toFixed(4)),
+        Number(((y - minY) / h).toFixed(4)),
+      ])
+      strokes.push({ number, points })
+    }
+    if (strokes.length === 0) throw new Error(`Sin trazos para ${code}`)
+    kana.push({
+      id: String.fromCodePoint(parseInt(code, 16)),
+      script,
+      strokes: strokes.sort((a, b) => a.number - b.number),
+    })
+  }
+  validateKana(kana)
+  await mkdir('src/data/generated', { recursive: true })
+  await writeFile(OUT_FILE, JSON.stringify({ generatedAt: new Date().toISOString(), kana }, null, 2))
+  console.log('OK —', kana.length, 'kana escritos en', OUT_FILE)
+  return kana
+}
+
+const isMain = process.argv[1] !== undefined
+  && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))
+if (isMain) {
+  await buildKanaData()
+}
