@@ -36,11 +36,18 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
   const [feedback, setFeedback] = useState<StrokeResult[] | null>(null)
   const [result, setResult] = useState<KanaResult | null>(null)
   const [message, setMessage] = useState<string | null>(null)
-  const [ttsOk, setTtsOk] = useState(false)
+  const [ttsState, setTtsState] = useState<'checking' | 'ok' | 'unavailable'>('checking')
 
   useEffect(() => {
-    void ttsAvailable().then(setTtsOk)
-  }, [])
+    if (!settings.audio) return
+    let cancelled = false
+    void ttsAvailable().then((ok) => {
+      if (!cancelled) setTtsState(ok ? 'ok' : 'unavailable')
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [settings.audio])
   const [busy, setBusy] = useState(false)
 
   const reset = () => {
@@ -170,8 +177,11 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
       <div className="lesson-kana">
         <span className="lesson-kana-char">{kana.id}</span>
         {settings.romaji && <span className="lesson-kana-romaji">{romajiOf(kana.id)}</span>}
-        {settings.audio && ttsOk && (
+        {settings.audio && ttsState === 'ok' && (
           <button type="button" className="btn" aria-label="Escuchar pronunciación" onClick={() => speak(kana.id)}>🔉</button>
+        )}
+        {settings.audio && ttsState === 'unavailable' && (
+          <span className="pokedex-sub">Voz japonesa no disponible</span>
         )}
       </div>
 

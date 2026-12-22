@@ -2,13 +2,17 @@ export function ttsSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window
 }
 
+function hasJapaneseVoice(voices: SpeechSynthesisVoice[]): boolean {
+  return voices.some((v) => v.lang.startsWith('ja'))
+}
+
 function findJapaneseVoice(): SpeechSynthesisVoice | undefined {
   if (!ttsSupported()) return undefined
   return window.speechSynthesis.getVoices().find((v) => v.lang.startsWith('ja'))
 }
 
 export function speak(text: string): void {
-  if (!ttsSupported()) return
+  if (!ttsSupported() || typeof SpeechSynthesisUtterance === 'undefined') return
   const utterance = new SpeechSynthesisUtterance(text)
   utterance.lang = 'ja-JP'
   const voice = findJapaneseVoice()
@@ -18,24 +22,26 @@ export function speak(text: string): void {
 
 export function ttsAvailable(): Promise<boolean> {
   if (!ttsSupported()) return Promise.resolve(false)
+  const synth = window.speechSynthesis
   return new Promise((resolve) => {
-    const voices = window.speechSynthesis.getVoices()
-    if (voices.length > 0) {
-      resolve(voices.some((v) => v.lang.startsWith('ja')))
-      return
-    }
     let settled = false
-    const onVoicesChanged = () => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    function finish(result: boolean) {
       if (settled) return
       settled = true
-      resolve(window.speechSynthesis.getVoices().some((v) => v.lang.startsWith('ja')))
+      if (timer !== undefined) clearTimeout(timer)
+      synth.removeEventListener('voiceschanged', onVoicesChanged)
+      resolve(result)
     }
-    window.speechSynthesis.addEventListener('voiceschanged', onVoicesChanged)
-    setTimeout(() => {
-      if (!settled) {
-        settled = true
-        resolve(false)
-      }
-    }, 3000)
+    function onVoicesChanged() {
+      finish(hasJapaneseVoice(synth.getVoices()))
+    }
+    const voices = synth.getVoices()
+    if (voices.length > 0) {
+      resolve(hasJapaneseVoice(voices))
+      return
+    }
+    synth.addEventListener('voiceschanged', onVoicesChanged)
+    timer = setTimeout(() => finish(false), 3000)
   })
 }

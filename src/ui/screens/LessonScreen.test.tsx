@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest'
+import { describe, it, expect, beforeEach, beforeAll, vi, afterEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LessonScreen } from './LessonScreen'
@@ -36,6 +36,10 @@ function drawRefStroke(canvas: HTMLElement, kanaId: string, index: number) {
 
 beforeEach(() => {
   localStorage.clear()
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
 })
 
 beforeAll(() => {
@@ -145,14 +149,50 @@ describe('LessonScreen', () => {
     expect(onClose).toHaveBeenCalled()
   })
 
-  it('oculta el romaji del kana según el ajuste', () => {
+  it('oculta el romaji del kana según el ajuste', async () => {
     const kana = getKana('あ')!
     const view = render(
       <LessonScreen target={{ kana }} settings={{ ...DEFAULT_SETTINGS, romaji: false }} onClose={() => {}} onCaught={() => {}} />,
     )
+    expect(await screen.findByText('Voz japonesa no disponible')).toBeInTheDocument()
     expect(view.container.querySelector('.lesson-kana-romaji')).toBeNull()
     view.unmount()
     const view2 = render(<LessonScreen target={{ kana }} settings={DEFAULT_SETTINGS} onClose={() => {}} onCaught={() => {}} />)
+    expect(await screen.findByText('Voz japonesa no disponible')).toBeInTheDocument()
     expect(view2.container.querySelector('.lesson-kana-romaji')?.textContent).toBe('a')
+  })
+
+  it('muestra el botón de audio si hay voz japonesa y el audio está activo', async () => {
+    const user = userEvent.setup()
+    const speakMock = vi.fn()
+    vi.stubGlobal('speechSynthesis', {
+      getVoices: () => [{ lang: 'ja-JP', name: 'ja' }],
+      speak: speakMock,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })
+    vi.stubGlobal('SpeechSynthesisUtterance', class { lang = ''; text: string; constructor(t: string) { this.text = t } })
+    const kana = getKana('あ')!
+    render(<LessonScreen target={{ kana }} settings={DEFAULT_SETTINGS} onClose={() => {}} onCaught={() => {}} />)
+    const btn = await screen.findByRole('button', { name: 'Escuchar pronunciación' })
+    await user.click(btn)
+    expect(speakMock).toHaveBeenCalledOnce()
+  })
+
+  it('avisa si no hay voz japonesa y oculta el audio si el ajuste está desactivado', async () => {
+    vi.stubGlobal('speechSynthesis', {
+      getVoices: () => [{ lang: 'en-US', name: 'en' }],
+      speak: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })
+    vi.stubGlobal('SpeechSynthesisUtterance', class { lang = ''; text: string; constructor(t: string) { this.text = t } })
+    const kana = getKana('あ')!
+    const view = render(<LessonScreen target={{ kana }} settings={DEFAULT_SETTINGS} onClose={() => {}} onCaught={() => {}} />)
+    expect(await screen.findByText('Voz japonesa no disponible')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Escuchar pronunciación' })).not.toBeInTheDocument()
+    view.unmount()
+    render(<LessonScreen target={{ kana }} settings={{ ...DEFAULT_SETTINGS, audio: false }} onClose={() => {}} onCaught={() => {}} />)
+    expect(screen.queryByText('Voz japonesa no disponible')).not.toBeInTheDocument()
   })
 })
