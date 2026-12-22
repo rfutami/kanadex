@@ -1,6 +1,21 @@
-import type { Settings } from '../../state/settings'
+import { useRef, useState } from 'react'
+import { CALIBRATION } from '../../engine/calibration'
+import { scoreKana } from '../../engine/score'
+import { toUnitSpace } from '../../engine/ink'
+import { scoreShape, scoreDirection, scorePosition, buildStrokeResult } from '../../engine/match'
+import type { KanaResult, Stroke, StrokeResult } from '../../engine/types'
+import { WritingCanvas } from '../canvas/WritingCanvas'
+import type { WritingCanvasHandle } from '../canvas/WritingCanvas'
+import { loadProgress, saveProgress, loadPokedex, savePokedex } from '../../state/db'
+import { recordAttempt, isMastered, masteredKanaIds } from '../../state/progress'
+import { romajiOf, normalizeNameToBaseKana, toKatakana } from '../../data/kana'
+import { isPokemonCaught } from '../../data/derive'
+import { POKEMON } from '../../data/pokemon'
 import type { PokemonData } from '../../data/pokemon'
+import { Sprite } from '../Sprite'
 import type { LessonTarget } from '../types'
+import type { Settings } from '../../state/settings'
+import { speak } from '../../audio/tts'
 
 interface LessonScreenProps {
   target: LessonTarget
@@ -9,11 +24,170 @@ interface LessonScreenProps {
   onCaught(list: PokemonData[]): void
 }
 
-export function LessonScreen({ target, onClose }: LessonScreenProps) {
+type Mode = 'guided' | 'free'
+
+export function LessonScreen({ target, settings, onClose, onCaught }: LessonScreenProps) {
+  const { kana, pokemon } = target
+  const canvasRef = useRef<WritingCanvasHandle>(null)
+  const [mode, setMode] = useState<Mode>('guided')
+  const [strokes, setStrokes] = useState<Stroke[]>([])
+  const [expectedIndex, setExpectedIndex] = useState(0)
+  const [feedback, setFeedback] = useState<StrokeResult[] | null>(null)
+  const [result, setResult] = useState<KanaResult | null>(null)
+  const [message, setMessage] = useState<string | null>(null)
+
+  const reset = () => {
+    setStrokes([])
+    setExpectedIndex(0)
+    setFeedback(null)
+    setResult(null)
+    setMessage(null)
+    canvasRef.current?.clear()
+  }
+
+  const changeMode = (m: Mode) => {
+    setMode(m)
+    reset()
+  }
+
+  const onStrokesChange = (next: Stroke[]) => {
+    setStrokes(next)
+    if (mode === 'guided' && !result) {
+      const i = next.length - 1
+      if (i < 0 || i >= kana.strokes.length) return
+      const refStroke = kana.strokes[i]
+      const prepared = toUnitSpace([next[i]])[0]
+      const shape = scoreShape(prepared, refStroke.points)
+      const direction = scoreDirection(prepared, refStroke.points)
+      const position = scorePosition(prepared, refStroke.points)
+      const strokeResult = buildStrokeResult(i, i, shape, direction, position)
+      setFeedback((prev) => [...(prev ?? []).slice(0, Math.max(0, next.length - 1)), strokeResult])
+      if (shape >= CALIBRATION.GUIDED_STROKE_PASS && direction >= CALIBRATION.GUIDED_STROKE_PASS) {
+        setExpectedIndex(i + 1)
+        setMessage(i + 1 < kana.strokes.length ? `Trazo ${i + 1} correcto — sigue con el ${i + 2}` : '¡Todos los trazos hechos!')
+      } else {
+        setMessage(`Trazo ${i + 1}: repasa la forma y la dirección`)
+      }
+    }
+  }
+
+  const evaluate = () => {
+    const s = canvasRef.current?.getStrokes() ?? []
+    if (s.length === 0) {
+      setMessage('Dibuja al menos un trazo')
+      return
+    }
+    const res = scoreKana(toUnitSpace(s), kana, { severity: settings.severity })
+    setResult(res)
+    setFeedback(res.strokeResults)
+    setMessage(null)
+  }
+
+  const commit = async () => {
+    if (!result) return
+    const progress = await loadProgress()
+    const prev = progress[kana.id]
+    const next = recordAttempt(prev, kana.id, result.score, mode === 'free' ? 'free' : 'guided')
+    progress[kana.id] = next
+    await saveProgress(progress)
+    if (isMastered(next)) {
+      const mastered = masteredKanaIds(progress)
+      const pokedex = await loadPokedex()
+      const newly = POKEMON.filter((p) => isPokemonCaught(p, mastered) && !pokedex[p.id])
+      for (const p of newly) {
+        pokedex[p.id] = Date.now()
+      }
+      await savePokedex(pokedex)
+      if (newly.length > 0) {
+        for (const p of newly) speak(p.nameJP)
+        onCaught(newly)
+        onClose()
+        return
+      }
+    }
+    onClose()
+  }
+
+  const nameKana = pokemon ? [...new Set(normalizeNameToBaseKana(pokemon.nameJP))] : []
+
   return (
-    <div className="screen">
-      <h2>Lección: {target.kana.id}</h2>
-      <button type="button" onClick={onClose}>Volver</button>
+    <div className="screen lesson">
+      <header className="lesson-header">
+        <button type="button" className="btn" onClick={onClose}>← Volver</button>
+        <h2>{pokemon ? `Misión: capturar ${pokemon.nameJP}` : `Lección: ${kana.id}`}</h2>
+      </header>
+
+      {pokemon && (
+        <div className="lesson-pokemon">
+          <Sprite src={pokemon.artworkUrl} alt={pokemon.nameOccidental} className="lesson-artwork" />
+          <div>
+            <div className="lesson-pokemon-name">{pokemon.nameJP}</div>
+            <div className="pokedex-sub">
+              {settings.romaji && `${pokemon.nameJPromaji} · `}{pokemon.nameOccidental}
+            </div>
+            <div className="route-kana" style={{ marginTop: 6 }}>
+              {nameKana.map((c) => (
+                <span key={c} className={`kana-chip ${c === toKatakana(kana.id) ? 'chip-current' : ''}`}>{c}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="lesson-kana">
+        <span className="lesson-kana-char">{kana.id}</span>
+        {settings.romaji && <span className="lesson-kana-romaji">{romajiOf(kana.id)}</span>}
+        <button type="button" className="btn" aria-label="Escuchar pronunciación" onClick={() => speak(kana.id)}>🔉</button>
+      </div>
+
+      <div className="btn-group">
+        <button type="button" className={`btn ${mode === 'guided' ? 'btn-primary' : ''}`} onClick={() => changeMode('guided')}>
+          Guiado
+        </button>
+        <button type="button" className={`btn ${mode === 'free' ? 'btn-primary' : ''}`} onClick={() => changeMode('free')}>
+          Libre
+        </button>
+      </div>
+
+      <WritingCanvas
+        ref={canvasRef}
+        kana={mode === 'guided' ? kana : null}
+        mode={mode}
+        showStrokeOrder={settings.strokeOrder}
+        feedback={feedback}
+        onStrokesChange={onStrokesChange}
+      />
+
+      {message && <div className="feedback">{message}</div>}
+
+      {result && (
+        <div className="result-panel">
+          <div className="score-big">{result.score}/100</div>
+          {result.errors.length > 0 && (
+            <ul>
+              {result.errors.map((e, i) => <li key={i}>{e.message}</li>)}
+            </ul>
+          )}
+          <div className="btn-group">
+            <button type="button" className="btn" onClick={reset}>Reintentar</button>
+            <button type="button" className="btn btn-danger" onClick={() => void commit()}>¡Capturar! →</button>
+          </div>
+        </div>
+      )}
+
+      {!result && mode === 'free' && (
+        <div className="btn-group">
+          <button type="button" className="btn btn-primary" onClick={evaluate}>Terminar</button>
+        </div>
+      )}
+
+      <div className="btn-group">
+        <button type="button" className="btn" onClick={() => canvasRef.current?.undo()}>Deshacer</button>
+        <button type="button" className="btn" onClick={reset}>Borrar</button>
+        {mode === 'guided' && !result && expectedIndex >= kana.strokes.length && strokes.length > 0 && (
+          <button type="button" className="btn btn-danger" onClick={evaluate}>Completar</button>
+        )}
+      </div>
     </div>
   )
 }
