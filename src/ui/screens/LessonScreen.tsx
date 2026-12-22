@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CALIBRATION } from '../../engine/calibration'
 import { scoreKana } from '../../engine/score'
 import { toUnitSpace } from '../../engine/ink'
@@ -15,7 +15,7 @@ import type { PokemonData } from '../../data/pokemon'
 import { Sprite } from '../Sprite'
 import type { LessonTarget } from '../types'
 import type { Settings } from '../../state/settings'
-import { speak } from '../../audio/tts'
+import { speak, ttsAvailable } from '../../audio/tts'
 
 interface LessonScreenProps {
   target: LessonTarget
@@ -36,6 +36,11 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
   const [feedback, setFeedback] = useState<StrokeResult[] | null>(null)
   const [result, setResult] = useState<KanaResult | null>(null)
   const [message, setMessage] = useState<string | null>(null)
+  const [ttsOk, setTtsOk] = useState(false)
+
+  useEffect(() => {
+    void ttsAvailable().then(setTtsOk)
+  }, [])
   const [busy, setBusy] = useState(false)
 
   const reset = () => {
@@ -165,7 +170,9 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
       <div className="lesson-kana">
         <span className="lesson-kana-char">{kana.id}</span>
         {settings.romaji && <span className="lesson-kana-romaji">{romajiOf(kana.id)}</span>}
-        <button type="button" className="btn" aria-label="Escuchar pronunciación" onClick={() => { if (settings.audio) speak(kana.id) }}>🔉</button>
+        {settings.audio && ttsOk && (
+          <button type="button" className="btn" aria-label="Escuchar pronunciación" onClick={() => speak(kana.id)}>🔉</button>
+        )}
       </div>
 
       <div className="btn-group">
