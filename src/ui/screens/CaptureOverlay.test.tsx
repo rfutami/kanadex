@@ -1,0 +1,35 @@
+import { describe, it, expect, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { CaptureOverlay } from './CaptureOverlay'
+import { byId } from '../../data/pokemon'
+
+describe('CaptureOverlay', () => {
+  it('muestra la celebración y navega a Pokédex', async () => {
+    const user = userEvent.setup()
+    const onNext = vi.fn()
+    const onClose = vi.fn()
+    render(<CaptureOverlay pokemon={byId(25)!} count={2} onNext={onNext} onClose={onClose} />)
+    expect(screen.getByText(/ピカチュウ capturado/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /siguiente captura/i }))
+    expect(onNext).toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: /ver pokédex/i }))
+    expect(onClose).toHaveBeenCalled()
+  })
+
+  it('es un diálogo accesible con nombres, sin Siguiente si solo hay una captura, y Escape cierra', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    render(<CaptureOverlay pokemon={byId(25)!} count={1} onNext={() => {}} onClose={onClose} />)
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(screen.getByText('pikachuu · Pikachu')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /siguiente captura/i })).not.toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    expect(onClose).toHaveBeenCalled()
+  })
+
+  it('con varias capturas indica cuántas hay', () => {
+    render(<CaptureOverlay pokemon={byId(1)!} count={3} onNext={() => {}} onClose={() => {}} />)
+    expect(screen.getByText('3 Pokémon nuevos')).toBeInTheDocument()
+  })
+})

@@ -305,3 +305,35 @@ button.btn-danger { background: var(--red); border-color: var(--red); color: #ff
 .score-big { font-size: 32px; font-weight: 700; }
 
 .result-panel ul { margin: 0; padding-left: 18px; font-size: 13px; color: #495057; }
+
+.capture-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, #ffec99, var(--red));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 20;
+}
+
+.capture-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+  max-width: 340px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.capture-title { font-weight: 700; color: var(--gray); }
+
+.capture-artwork { width: 130px; height: 130px; border-radius: 50%; border: 3px solid var(--yellow); background: #fff; }
+
+.capture-name { font-size: 20px; font-weight: 700; }
+
+.capture-sub { font-size: 13px; color: var(--gray); }
