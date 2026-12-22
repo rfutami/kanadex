@@ -1,0 +1,1364 @@
+{
+  "generatedAt": "2026-12-22T12:22:24.112Z",
+  "pokemon": [
+    {
+      "id": 1,
+      "nameJP": "フシギダネ",
+      "nameJPromaji": "fushigidane",
+      "nameOccidental": "Bulbasaur",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
+      "generation": 1
+    },
+    {
+      "id": 2,
+      "nameJP": "フシギソウ",
+      "nameJPromaji": "fushigisou",
+      "nameOccidental": "Ivysaur",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png",
+      "generation": 1
+    },
+    {
+      "id": 3,
+      "nameJP": "フシギバナ",
+      "nameJPromaji": "fushigibana",
+      "nameOccidental": "Venusaur",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png",
+      "generation": 1
+    },
+    {
+      "id": 4,
+      "nameJP": "ヒトカゲ",
+      "nameJPromaji": "hitokage",
+      "nameOccidental": "Charmander",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png",
+      "generation": 1
+    },
+    {
+      "id": 5,
+      "nameJP": "リザード",
+      "nameJPromaji": "rizaado",
+      "nameOccidental": "Charmeleon",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png",
+      "generation": 1
+    },
+    {
+      "id": 6,
+      "nameJP": "リザードン",
+      "nameJPromaji": "rizaadon",
+      "nameOccidental": "Charizard",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+      "generation": 1
+    },
+    {
+      "id": 7,
+      "nameJP": "ゼニガメ",
+      "nameJPromaji": "zenigame",
+      "nameOccidental": "Squirtle",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png",
+      "generation": 1
+    },
+    {
+      "id": 8,
+      "nameJP": "カメール",
+      "nameJPromaji": "kameeru",
+      "nameOccidental": "Wartortle",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/8.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png",
+      "generation": 1
+    },
+    {
+      "id": 9,
+      "nameJP": "カメックス",
+      "nameJPromaji": "kamekkusu",
+      "nameOccidental": "Blastoise",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/9.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png",
+      "generation": 1
+    },
+    {
+      "id": 10,
+      "nameJP": "キャタピー",
+      "nameJPromaji": "kyatapii",
+      "nameOccidental": "Caterpie",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10.png",
+      "generation": 1
+    },
+    {
+      "id": 11,
+      "nameJP": "トランセル",
+      "nameJPromaji": "toranseru",
+      "nameOccidental": "Metapod",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/11.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/11.png",
+      "generation": 1
+    },
+    {
+      "id": 12,
+      "nameJP": "バタフリー",
+      "nameJPromaji": "batafurii",
+      "nameOccidental": "Butterfree",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/12.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/12.png",
+      "generation": 1
+    },
+    {
+      "id": 13,
+      "nameJP": "ビードル",
+      "nameJPromaji": "biidoru",
+      "nameOccidental": "Weedle",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/13.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/13.png",
+      "generation": 1
+    },
+    {
+      "id": 14,
+      "nameJP": "コクーン",
+      "nameJPromaji": "kokuun",
+      "nameOccidental": "Kakuna",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/14.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/14.png",
+      "generation": 1
+    },
+    {
+      "id": 15,
+      "nameJP": "スピアー",
+      "nameJPromaji": "supiaa",
+      "nameOccidental": "Beedrill",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/15.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/15.png",
+      "generation": 1
+    },
+    {
+      "id": 16,
+      "nameJP": "ポッポ",
+      "nameJPromaji": "poppo",
+      "nameOccidental": "Pidgey",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/16.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/16.png",
+      "generation": 1
+    },
+    {
+      "id": 17,
+      "nameJP": "ピジョン",
+      "nameJPromaji": "pijon",
+      "nameOccidental": "Pidgeotto",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/17.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/17.png",
+      "generation": 1
+    },
+    {
+      "id": 18,
+      "nameJP": "ピジョット",
+      "nameJPromaji": "pijotto",
+      "nameOccidental": "Pidgeot",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/18.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/18.png",
+      "generation": 1
+    },
+    {
+      "id": 19,
+      "nameJP": "コラッタ",
+      "nameJPromaji": "koratta",
+      "nameOccidental": "Rattata",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/19.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/19.png",
+      "generation": 1
+    },
+    {
+      "id": 20,
+      "nameJP": "ラッタ",
+      "nameJPromaji": "ratta",
+      "nameOccidental": "Raticate",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/20.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/20.png",
+      "generation": 1
+    },
+    {
+      "id": 21,
+      "nameJP": "オニスズメ",
+      "nameJPromaji": "onisuzume",
+      "nameOccidental": "Spearow",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/21.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/21.png",
+      "generation": 1
+    },
+    {
+      "id": 22,
+      "nameJP": "オニドリル",
+      "nameJPromaji": "onidoriru",
+      "nameOccidental": "Fearow",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/22.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/22.png",
+      "generation": 1
+    },
+    {
+      "id": 23,
+      "nameJP": "アーボ",
+      "nameJPromaji": "aabo",
+      "nameOccidental": "Ekans",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/23.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/23.png",
+      "generation": 1
+    },
+    {
+      "id": 24,
+      "nameJP": "アーボック",
+      "nameJPromaji": "aabokku",
+      "nameOccidental": "Arbok",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/24.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/24.png",
+      "generation": 1
+    },
+    {
+      "id": 25,
+      "nameJP": "ピカチュウ",
+      "nameJPromaji": "pikachuu",
+      "nameOccidental": "Pikachu",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      "generation": 1
+    },
+    {
+      "id": 26,
+      "nameJP": "ライチュウ",
+      "nameJPromaji": "raichuu",
+      "nameOccidental": "Raichu",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/26.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png",
+      "generation": 1
+    },
+    {
+      "id": 27,
+      "nameJP": "サンド",
+      "nameJPromaji": "sando",
+      "nameOccidental": "Sandshrew",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/27.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/27.png",
+      "generation": 1
+    },
+    {
+      "id": 28,
+      "nameJP": "サンドパン",
+      "nameJPromaji": "sandopan",
+      "nameOccidental": "Sandslash",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/28.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/28.png",
+      "generation": 1
+    },
+    {
+      "id": 29,
+      "nameJP": "ニドラン♀",
+      "nameJPromaji": "nidoran",
+      "nameOccidental": "Nidoran♀",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/29.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png",
+      "generation": 1
+    },
+    {
+      "id": 30,
+      "nameJP": "ニドリーナ",
+      "nameJPromaji": "nidoriina",
+      "nameOccidental": "Nidorina",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/30.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/30.png",
+      "generation": 1
+    },
+    {
+      "id": 31,
+      "nameJP": "ニドクイン",
+      "nameJPromaji": "nidokuin",
+      "nameOccidental": "Nidoqueen",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/31.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/31.png",
+      "generation": 1
+    },
+    {
+      "id": 32,
+      "nameJP": "ニドラン♂",
+      "nameJPromaji": "nidoran",
+      "nameOccidental": "Nidoran♂",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/32.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/32.png",
+      "generation": 1
+    },
+    {
+      "id": 33,
+      "nameJP": "ニドリーノ",
+      "nameJPromaji": "nidoriino",
+      "nameOccidental": "Nidorino",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/33.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/33.png",
+      "generation": 1
+    },
+    {
+      "id": 34,
+      "nameJP": "ニドキング",
+      "nameJPromaji": "nidokingu",
+      "nameOccidental": "Nidoking",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/34.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/34.png",
+      "generation": 1
+    },
+    {
+      "id": 35,
+      "nameJP": "ピッピ",
+      "nameJPromaji": "pippi",
+      "nameOccidental": "Clefairy",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/35.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/35.png",
+      "generation": 1
+    },
+    {
+      "id": 36,
+      "nameJP": "ピクシー",
+      "nameJPromaji": "pikushii",
+      "nameOccidental": "Clefable",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/36.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/36.png",
+      "generation": 1
+    },
+    {
+      "id": 37,
+      "nameJP": "ロコン",
+      "nameJPromaji": "rokon",
+      "nameOccidental": "Vulpix",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/37.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/37.png",
+      "generation": 1
+    },
+    {
+      "id": 38,
+      "nameJP": "キュウコン",
+      "nameJPromaji": "kyuukon",
+      "nameOccidental": "Ninetales",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/38.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/38.png",
+      "generation": 1
+    },
+    {
+      "id": 39,
+      "nameJP": "プリン",
+      "nameJPromaji": "purin",
+      "nameOccidental": "Jigglypuff",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png",
+      "generation": 1
+    },
+    {
+      "id": 40,
+      "nameJP": "プクリン",
+      "nameJPromaji": "pukurin",
+      "nameOccidental": "Wigglytuff",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/40.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/40.png",
+      "generation": 1
+    },
+    {
+      "id": 41,
+      "nameJP": "ズバット",
+      "nameJPromaji": "zubatto",
+      "nameOccidental": "Zubat",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/41.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/41.png",
+      "generation": 1
+    },
+    {
+      "id": 42,
+      "nameJP": "ゴルバット",
+      "nameJPromaji": "gorubatto",
+      "nameOccidental": "Golbat",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/42.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/42.png",
+      "generation": 1
+    },
+    {
+      "id": 43,
+      "nameJP": "ナゾノクサ",
+      "nameJPromaji": "nazonokusa",
+      "nameOccidental": "Oddish",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/43.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/43.png",
+      "generation": 1
+    },
+    {
+      "id": 44,
+      "nameJP": "クサイハナ",
+      "nameJPromaji": "kusaihana",
+      "nameOccidental": "Gloom",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/44.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/44.png",
+      "generation": 1
+    },
+    {
+      "id": 45,
+      "nameJP": "ラフレシア",
+      "nameJPromaji": "rafureshia",
+      "nameOccidental": "Vileplume",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/45.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/45.png",
+      "generation": 1
+    },
+    {
+      "id": 46,
+      "nameJP": "パラス",
+      "nameJPromaji": "parasu",
+      "nameOccidental": "Paras",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/46.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/46.png",
+      "generation": 1
+    },
+    {
+      "id": 47,
+      "nameJP": "パラセクト",
+      "nameJPromaji": "parasekuto",
+      "nameOccidental": "Parasect",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/47.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/47.png",
+      "generation": 1
+    },
+    {
+      "id": 48,
+      "nameJP": "コンパン",
+      "nameJPromaji": "konpan",
+      "nameOccidental": "Venonat",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/48.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/48.png",
+      "generation": 1
+    },
+    {
+      "id": 49,
+      "nameJP": "モルフォン",
+      "nameJPromaji": "morufuon",
+      "nameOccidental": "Venomoth",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/49.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/49.png",
+      "generation": 1
+    },
+    {
+      "id": 50,
+      "nameJP": "ディグダ",
+      "nameJPromaji": "deiguda",
+      "nameOccidental": "Diglett",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/50.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/50.png",
+      "generation": 1
+    },
+    {
+      "id": 51,
+      "nameJP": "ダグトリオ",
+      "nameJPromaji": "dagutorio",
+      "nameOccidental": "Dugtrio",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/51.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/51.png",
+      "generation": 1
+    },
+    {
+      "id": 52,
+      "nameJP": "ニャース",
+      "nameJPromaji": "nyaasu",
+      "nameOccidental": "Meowth",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/52.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/52.png",
+      "generation": 1
+    },
+    {
+      "id": 53,
+      "nameJP": "ペルシアン",
+      "nameJPromaji": "perushian",
+      "nameOccidental": "Persian",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/53.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/53.png",
+      "generation": 1
+    },
+    {
+      "id": 54,
+      "nameJP": "コダック",
+      "nameJPromaji": "kodakku",
+      "nameOccidental": "Psyduck",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/54.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/54.png",
+      "generation": 1
+    },
+    {
+      "id": 55,
+      "nameJP": "ゴルダック",
+      "nameJPromaji": "gorudakku",
+      "nameOccidental": "Golduck",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/55.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/55.png",
+      "generation": 1
+    },
+    {
+      "id": 56,
+      "nameJP": "マンキー",
+      "nameJPromaji": "mankii",
+      "nameOccidental": "Mankey",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/56.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/56.png",
+      "generation": 1
+    },
+    {
+      "id": 57,
+      "nameJP": "オコリザル",
+      "nameJPromaji": "okorizaru",
+      "nameOccidental": "Primeape",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/57.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/57.png",
+      "generation": 1
+    },
+    {
+      "id": 58,
+      "nameJP": "ガーディ",
+      "nameJPromaji": "gaadei",
+      "nameOccidental": "Growlithe",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/58.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/58.png",
+      "generation": 1
+    },
+    {
+      "id": 59,
+      "nameJP": "ウインディ",
+      "nameJPromaji": "uindei",
+      "nameOccidental": "Arcanine",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/59.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png",
+      "generation": 1
+    },
+    {
+      "id": 60,
+      "nameJP": "ニョロモ",
+      "nameJPromaji": "nyoromo",
+      "nameOccidental": "Poliwag",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/60.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/60.png",
+      "generation": 1
+    },
+    {
+      "id": 61,
+      "nameJP": "ニョロゾ",
+      "nameJPromaji": "nyorozo",
+      "nameOccidental": "Poliwhirl",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/61.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/61.png",
+      "generation": 1
+    },
+    {
+      "id": 62,
+      "nameJP": "ニョロボン",
+      "nameJPromaji": "nyorobon",
+      "nameOccidental": "Poliwrath",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/62.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/62.png",
+      "generation": 1
+    },
+    {
+      "id": 63,
+      "nameJP": "ケーシィ",
+      "nameJPromaji": "keeshyi",
+      "nameOccidental": "Abra",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/63.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/63.png",
+      "generation": 1
+    },
+    {
+      "id": 64,
+      "nameJP": "ユンゲラー",
+      "nameJPromaji": "yungeraa",
+      "nameOccidental": "Kadabra",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/64.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/64.png",
+      "generation": 1
+    },
+    {
+      "id": 65,
+      "nameJP": "フーディン",
+      "nameJPromaji": "fuudein",
+      "nameOccidental": "Alakazam",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/65.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/65.png",
+      "generation": 1
+    },
+    {
+      "id": 66,
+      "nameJP": "ワンリキー",
+      "nameJPromaji": "wanrikii",
+      "nameOccidental": "Machop",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/66.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/66.png",
+      "generation": 1
+    },
+    {
+      "id": 67,
+      "nameJP": "ゴーリキー",
+      "nameJPromaji": "goorikii",
+      "nameOccidental": "Machoke",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/67.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/67.png",
+      "generation": 1
+    },
+    {
+      "id": 68,
+      "nameJP": "カイリキー",
+      "nameJPromaji": "kairikii",
+      "nameOccidental": "Machamp",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/68.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/68.png",
+      "generation": 1
+    },
+    {
+      "id": 69,
+      "nameJP": "マダツボミ",
+      "nameJPromaji": "madatsubomi",
+      "nameOccidental": "Bellsprout",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/69.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/69.png",
+      "generation": 1
+    },
+    {
+      "id": 70,
+      "nameJP": "ウツドン",
+      "nameJPromaji": "utsudon",
+      "nameOccidental": "Weepinbell",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/70.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/70.png",
+      "generation": 1
+    },
+    {
+      "id": 71,
+      "nameJP": "ウツボット",
+      "nameJPromaji": "utsubotto",
+      "nameOccidental": "Victreebel",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/71.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/71.png",
+      "generation": 1
+    },
+    {
+      "id": 72,
+      "nameJP": "メノクラゲ",
+      "nameJPromaji": "menokurage",
+      "nameOccidental": "Tentacool",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/72.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/72.png",
+      "generation": 1
+    },
+    {
+      "id": 73,
+      "nameJP": "ドククラゲ",
+      "nameJPromaji": "dokukurage",
+      "nameOccidental": "Tentacruel",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/73.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/73.png",
+      "generation": 1
+    },
+    {
+      "id": 74,
+      "nameJP": "イシツブテ",
+      "nameJPromaji": "ishitsubute",
+      "nameOccidental": "Geodude",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/74.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/74.png",
+      "generation": 1
+    },
+    {
+      "id": 75,
+      "nameJP": "ゴローン",
+      "nameJPromaji": "goroon",
+      "nameOccidental": "Graveler",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/75.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/75.png",
+      "generation": 1
+    },
+    {
+      "id": 76,
+      "nameJP": "ゴローニャ",
+      "nameJPromaji": "goroonya",
+      "nameOccidental": "Golem",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/76.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/76.png",
+      "generation": 1
+    },
+    {
+      "id": 77,
+      "nameJP": "ポニータ",
+      "nameJPromaji": "poniita",
+      "nameOccidental": "Ponyta",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/77.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/77.png",
+      "generation": 1
+    },
+    {
+      "id": 78,
+      "nameJP": "ギャロップ",
+      "nameJPromaji": "gyaroppu",
+      "nameOccidental": "Rapidash",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/78.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/78.png",
+      "generation": 1
+    },
+    {
+      "id": 79,
+      "nameJP": "ヤドン",
+      "nameJPromaji": "yadon",
+      "nameOccidental": "Slowpoke",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/79.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/79.png",
+      "generation": 1
+    },
+    {
+      "id": 80,
+      "nameJP": "ヤドラン",
+      "nameJPromaji": "yadoran",
+      "nameOccidental": "Slowbro",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/80.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/80.png",
+      "generation": 1
+    },
+    {
+      "id": 81,
+      "nameJP": "コイル",
+      "nameJPromaji": "koiru",
+      "nameOccidental": "Magnemite",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/81.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/81.png",
+      "generation": 1
+    },
+    {
+      "id": 82,
+      "nameJP": "レアコイル",
+      "nameJPromaji": "reakoiru",
+      "nameOccidental": "Magneton",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/82.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/82.png",
+      "generation": 1
+    },
+    {
+      "id": 83,
+      "nameJP": "カモネギ",
+      "nameJPromaji": "kamonegi",
+      "nameOccidental": "Farfetch’d",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/83.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/83.png",
+      "generation": 1
+    },
+    {
+      "id": 84,
+      "nameJP": "ドードー",
+      "nameJPromaji": "doodoo",
+      "nameOccidental": "Doduo",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/84.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/84.png",
+      "generation": 1
+    },
+    {
+      "id": 85,
+      "nameJP": "ドードリオ",
+      "nameJPromaji": "doodorio",
+      "nameOccidental": "Dodrio",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/85.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/85.png",
+      "generation": 1
+    },
+    {
+      "id": 86,
+      "nameJP": "パウワウ",
+      "nameJPromaji": "pauwau",
+      "nameOccidental": "Seel",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/86.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/86.png",
+      "generation": 1
+    },
+    {
+      "id": 87,
+      "nameJP": "ジュゴン",
+      "nameJPromaji": "jugon",
+      "nameOccidental": "Dewgong",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/87.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/87.png",
+      "generation": 1
+    },
+    {
+      "id": 88,
+      "nameJP": "ベトベター",
+      "nameJPromaji": "betobetaa",
+      "nameOccidental": "Grimer",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/88.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/88.png",
+      "generation": 1
+    },
+    {
+      "id": 89,
+      "nameJP": "ベトベトン",
+      "nameJPromaji": "betobeton",
+      "nameOccidental": "Muk",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/89.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/89.png",
+      "generation": 1
+    },
+    {
+      "id": 90,
+      "nameJP": "シェルダー",
+      "nameJPromaji": "sherudaa",
+      "nameOccidental": "Shellder",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/90.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/90.png",
+      "generation": 1
+    },
+    {
+      "id": 91,
+      "nameJP": "パルシェン",
+      "nameJPromaji": "parushen",
+      "nameOccidental": "Cloyster",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/91.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/91.png",
+      "generation": 1
+    },
+    {
+      "id": 92,
+      "nameJP": "ゴース",
+      "nameJPromaji": "goosu",
+      "nameOccidental": "Gastly",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/92.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/92.png",
+      "generation": 1
+    },
+    {
+      "id": 93,
+      "nameJP": "ゴースト",
+      "nameJPromaji": "goosuto",
+      "nameOccidental": "Haunter",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/93.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/93.png",
+      "generation": 1
+    },
+    {
+      "id": 94,
+      "nameJP": "ゲンガー",
+      "nameJPromaji": "gengaa",
+      "nameOccidental": "Gengar",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/94.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png",
+      "generation": 1
+    },
+    {
+      "id": 95,
+      "nameJP": "イワーク",
+      "nameJPromaji": "iwaaku",
+      "nameOccidental": "Onix",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/95.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/95.png",
+      "generation": 1
+    },
+    {
+      "id": 96,
+      "nameJP": "スリープ",
+      "nameJPromaji": "suriipu",
+      "nameOccidental": "Drowzee",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/96.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/96.png",
+      "generation": 1
+    },
+    {
+      "id": 97,
+      "nameJP": "スリーパー",
+      "nameJPromaji": "suriipaa",
+      "nameOccidental": "Hypno",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/97.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/97.png",
+      "generation": 1
+    },
+    {
+      "id": 98,
+      "nameJP": "クラブ",
+      "nameJPromaji": "kurabu",
+      "nameOccidental": "Krabby",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/98.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/98.png",
+      "generation": 1
+    },
+    {
+      "id": 99,
+      "nameJP": "キングラー",
+      "nameJPromaji": "kinguraa",
+      "nameOccidental": "Kingler",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/99.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/99.png",
+      "generation": 1
+    },
+    {
+      "id": 100,
+      "nameJP": "ビリリダマ",
+      "nameJPromaji": "biriridama",
+      "nameOccidental": "Voltorb",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/100.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/100.png",
+      "generation": 1
+    },
+    {
+      "id": 101,
+      "nameJP": "マルマイン",
+      "nameJPromaji": "marumain",
+      "nameOccidental": "Electrode",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/101.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/101.png",
+      "generation": 1
+    },
+    {
+      "id": 102,
+      "nameJP": "タマタマ",
+      "nameJPromaji": "tamatama",
+      "nameOccidental": "Exeggcute",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/102.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/102.png",
+      "generation": 1
+    },
+    {
+      "id": 103,
+      "nameJP": "ナッシー",
+      "nameJPromaji": "nasshii",
+      "nameOccidental": "Exeggutor",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/103.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/103.png",
+      "generation": 1
+    },
+    {
+      "id": 104,
+      "nameJP": "カラカラ",
+      "nameJPromaji": "karakara",
+      "nameOccidental": "Cubone",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/104.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/104.png",
+      "generation": 1
+    },
+    {
+      "id": 105,
+      "nameJP": "ガラガラ",
+      "nameJPromaji": "garagara",
+      "nameOccidental": "Marowak",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/105.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/105.png",
+      "generation": 1
+    },
+    {
+      "id": 106,
+      "nameJP": "サワムラー",
+      "nameJPromaji": "sawamuraa",
+      "nameOccidental": "Hitmonlee",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/106.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/106.png",
+      "generation": 1
+    },
+    {
+      "id": 107,
+      "nameJP": "エビワラー",
+      "nameJPromaji": "ebiwaraa",
+      "nameOccidental": "Hitmonchan",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/107.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/107.png",
+      "generation": 1
+    },
+    {
+      "id": 108,
+      "nameJP": "ベロリンガ",
+      "nameJPromaji": "beroringa",
+      "nameOccidental": "Lickitung",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/108.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/108.png",
+      "generation": 1
+    },
+    {
+      "id": 109,
+      "nameJP": "ドガース",
+      "nameJPromaji": "dogaasu",
+      "nameOccidental": "Koffing",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/109.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/109.png",
+      "generation": 1
+    },
+    {
+      "id": 110,
+      "nameJP": "マタドガス",
+      "nameJPromaji": "matadogasu",
+      "nameOccidental": "Weezing",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/110.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/110.png",
+      "generation": 1
+    },
+    {
+      "id": 111,
+      "nameJP": "サイホーン",
+      "nameJPromaji": "saihoon",
+      "nameOccidental": "Rhyhorn",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/111.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/111.png",
+      "generation": 1
+    },
+    {
+      "id": 112,
+      "nameJP": "サイドン",
+      "nameJPromaji": "saidon",
+      "nameOccidental": "Rhydon",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/112.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/112.png",
+      "generation": 1
+    },
+    {
+      "id": 113,
+      "nameJP": "ラッキー",
+      "nameJPromaji": "rakkii",
+      "nameOccidental": "Chansey",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/113.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/113.png",
+      "generation": 1
+    },
+    {
+      "id": 114,
+      "nameJP": "モンジャラ",
+      "nameJPromaji": "monjara",
+      "nameOccidental": "Tangela",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/114.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/114.png",
+      "generation": 1
+    },
+    {
+      "id": 115,
+      "nameJP": "ガルーラ",
+      "nameJPromaji": "garuura",
+      "nameOccidental": "Kangaskhan",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/115.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/115.png",
+      "generation": 1
+    },
+    {
+      "id": 116,
+      "nameJP": "タッツー",
+      "nameJPromaji": "tattsuu",
+      "nameOccidental": "Horsea",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/116.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/116.png",
+      "generation": 1
+    },
+    {
+      "id": 117,
+      "nameJP": "シードラ",
+      "nameJPromaji": "shiidora",
+      "nameOccidental": "Seadra",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/117.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/117.png",
+      "generation": 1
+    },
+    {
+      "id": 118,
+      "nameJP": "トサキント",
+      "nameJPromaji": "tosakinto",
+      "nameOccidental": "Goldeen",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/118.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/118.png",
+      "generation": 1
+    },
+    {
+      "id": 119,
+      "nameJP": "アズマオウ",
+      "nameJPromaji": "azumaou",
+      "nameOccidental": "Seaking",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/119.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/119.png",
+      "generation": 1
+    },
+    {
+      "id": 120,
+      "nameJP": "ヒトデマン",
+      "nameJPromaji": "hitodeman",
+      "nameOccidental": "Staryu",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/120.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/120.png",
+      "generation": 1
+    },
+    {
+      "id": 121,
+      "nameJP": "スターミー",
+      "nameJPromaji": "sutaamii",
+      "nameOccidental": "Starmie",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/121.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/121.png",
+      "generation": 1
+    },
+    {
+      "id": 122,
+      "nameJP": "バリヤード",
+      "nameJPromaji": "bariyaado",
+      "nameOccidental": "Mr. Mime",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/122.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/122.png",
+      "generation": 1
+    },
+    {
+      "id": 123,
+      "nameJP": "ストライク",
+      "nameJPromaji": "sutoraiku",
+      "nameOccidental": "Scyther",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/123.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/123.png",
+      "generation": 1
+    },
+    {
+      "id": 124,
+      "nameJP": "ルージュラ",
+      "nameJPromaji": "ruujura",
+      "nameOccidental": "Jynx",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/124.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/124.png",
+      "generation": 1
+    },
+    {
+      "id": 125,
+      "nameJP": "エレブー",
+      "nameJPromaji": "erebuu",
+      "nameOccidental": "Electabuzz",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/125.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/125.png",
+      "generation": 1
+    },
+    {
+      "id": 126,
+      "nameJP": "ブーバー",
+      "nameJPromaji": "buubaa",
+      "nameOccidental": "Magmar",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/126.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/126.png",
+      "generation": 1
+    },
+    {
+      "id": 127,
+      "nameJP": "カイロス",
+      "nameJPromaji": "kairosu",
+      "nameOccidental": "Pinsir",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/127.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/127.png",
+      "generation": 1
+    },
+    {
+      "id": 128,
+      "nameJP": "ケンタロス",
+      "nameJPromaji": "kentarosu",
+      "nameOccidental": "Tauros",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/128.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/128.png",
+      "generation": 1
+    },
+    {
+      "id": 129,
+      "nameJP": "コイキング",
+      "nameJPromaji": "koikingu",
+      "nameOccidental": "Magikarp",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/129.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/129.png",
+      "generation": 1
+    },
+    {
+      "id": 130,
+      "nameJP": "ギャラドス",
+      "nameJPromaji": "gyaradosu",
+      "nameOccidental": "Gyarados",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/130.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png",
+      "generation": 1
+    },
+    {
+      "id": 131,
+      "nameJP": "ラプラス",
+      "nameJPromaji": "rapurasu",
+      "nameOccidental": "Lapras",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/131.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/131.png",
+      "generation": 1
+    },
+    {
+      "id": 132,
+      "nameJP": "メタモン",
+      "nameJPromaji": "metamon",
+      "nameOccidental": "Ditto",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png",
+      "generation": 1
+    },
+    {
+      "id": 133,
+      "nameJP": "イーブイ",
+      "nameJPromaji": "iibui",
+      "nameOccidental": "Eevee",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
+      "generation": 1
+    },
+    {
+      "id": 134,
+      "nameJP": "シャワーズ",
+      "nameJPromaji": "shawaazu",
+      "nameOccidental": "Vaporeon",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/134.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/134.png",
+      "generation": 1
+    },
+    {
+      "id": 135,
+      "nameJP": "サンダース",
+      "nameJPromaji": "sandaasu",
+      "nameOccidental": "Jolteon",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/135.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/135.png",
+      "generation": 1
+    },
+    {
+      "id": 136,
+      "nameJP": "ブースター",
+      "nameJPromaji": "buusutaa",
+      "nameOccidental": "Flareon",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/136.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/136.png",
+      "generation": 1
+    },
+    {
+      "id": 137,
+      "nameJP": "ポリゴン",
+      "nameJPromaji": "porigon",
+      "nameOccidental": "Porygon",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/137.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/137.png",
+      "generation": 1
+    },
+    {
+      "id": 138,
+      "nameJP": "オムナイト",
+      "nameJPromaji": "omunaito",
+      "nameOccidental": "Omanyte",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/138.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/138.png",
+      "generation": 1
+    },
+    {
+      "id": 139,
+      "nameJP": "オムスター",
+      "nameJPromaji": "omusutaa",
+      "nameOccidental": "Omastar",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/139.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/139.png",
+      "generation": 1
+    },
+    {
+      "id": 140,
+      "nameJP": "カブト",
+      "nameJPromaji": "kabuto",
+      "nameOccidental": "Kabuto",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/140.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/140.png",
+      "generation": 1
+    },
+    {
+      "id": 141,
+      "nameJP": "カブトプス",
+      "nameJPromaji": "kabutopusu",
+      "nameOccidental": "Kabutops",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/141.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/141.png",
+      "generation": 1
+    },
+    {
+      "id": 142,
+      "nameJP": "プテラ",
+      "nameJPromaji": "putera",
+      "nameOccidental": "Aerodactyl",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/142.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/142.png",
+      "generation": 1
+    },
+    {
+      "id": 143,
+      "nameJP": "カビゴン",
+      "nameJPromaji": "kabigon",
+      "nameOccidental": "Snorlax",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
+      "generation": 1
+    },
+    {
+      "id": 144,
+      "nameJP": "フリーザー",
+      "nameJPromaji": "furiizaa",
+      "nameOccidental": "Articuno",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/144.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/144.png",
+      "generation": 1
+    },
+    {
+      "id": 145,
+      "nameJP": "サンダー",
+      "nameJPromaji": "sandaa",
+      "nameOccidental": "Zapdos",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/145.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png",
+      "generation": 1
+    },
+    {
+      "id": 146,
+      "nameJP": "ファイヤー",
+      "nameJPromaji": "fuaiyaa",
+      "nameOccidental": "Moltres",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/146.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/146.png",
+      "generation": 1
+    },
+    {
+      "id": 147,
+      "nameJP": "ミニリュウ",
+      "nameJPromaji": "miniryuu",
+      "nameOccidental": "Dratini",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/147.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/147.png",
+      "generation": 1
+    },
+    {
+      "id": 148,
+      "nameJP": "ハクリュー",
+      "nameJPromaji": "hakuryuu",
+      "nameOccidental": "Dragonair",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/148.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/148.png",
+      "generation": 1
+    },
+    {
+      "id": 149,
+      "nameJP": "カイリュー",
+      "nameJPromaji": "kairyuu",
+      "nameOccidental": "Dragonite",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/149.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png",
+      "generation": 1
+    },
+    {
+      "id": 150,
+      "nameJP": "ミュウツー",
+      "nameJPromaji": "myuutsuu",
+      "nameOccidental": "Mewtwo",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
+      "generation": 1
+    },
+    {
+      "id": 151,
+      "nameJP": "ミュウ",
+      "nameJPromaji": "myuu",
+      "nameOccidental": "Mew",
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/151.png",
+      "artworkUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png",
+      "generation": 1
+    }
+  ]
+}
