@@ -1,15 +1,18 @@
+import { CALIBRATION } from './calibration'
 import type { Stroke } from './types'
 
 export function resample(stroke: Stroke, n: number): Stroke {
-  if (stroke.length < 2) return stroke
+  if (n <= 0) return []
+  if (stroke.length < 2) return stroke.slice(0, 1)
+  if (n === 1) return [stroke[0]]
   const dists: number[] = [0]
   let total = 0
   for (let i = 1; i < stroke.length; i++) {
     total += Math.hypot(stroke[i].x - stroke[i - 1].x, stroke[i].y - stroke[i - 1].y)
     dists.push(total)
   }
-  if (total === 0) return Array(n).fill(stroke[0])
-  const out: Stroke = [stroke[0]]
+  if (total === 0) return Array.from({ length: n }, () => ({ ...stroke[0] }))
+  const out: Stroke = [{ ...stroke[0] }]
   let seg = 0
   for (let k = 1; k < n - 1; k++) {
     const target = (total * k) / (n - 1)
@@ -20,14 +23,15 @@ export function resample(stroke: Stroke, n: number): Stroke {
     const t = (target - dists[seg]) / len
     out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
   }
-  out.push(stroke[stroke.length - 1])
+  out.push({ ...stroke[stroke.length - 1] })
   return out
 }
 
 export function smooth(stroke: Stroke, window = 3): Stroke {
-  if (stroke.length < 3) return stroke
+  if (window < 2 || stroke.length < 3) return stroke.map((p) => ({ ...p }))
   const half = Math.floor(window / 2)
-  return stroke.map((_, i) => {
+  const out: Stroke = []
+  for (let i = 0; i < stroke.length; i++) {
     const from = Math.max(0, i - half)
     const to = Math.min(stroke.length - 1, i + half)
     let sx = 0
@@ -38,8 +42,9 @@ export function smooth(stroke: Stroke, window = 3): Stroke {
       sy += stroke[j].y
       count++
     }
-    return { x: sx / count, y: sy / count }
-  })
+    out.push({ x: sx / count, y: sy / count })
+  }
+  return out
 }
 
 export interface Bounds {
@@ -50,20 +55,20 @@ export interface Bounds {
 }
 
 export function boundsOf(strokes: Stroke[]): Bounds {
-  const xs: number[] = []
-  const ys: number[] = []
+  let minX = Infinity
+  let minY = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
   for (const s of strokes) {
     for (const p of s) {
-      xs.push(p.x)
-      ys.push(p.y)
+      if (p.x < minX) minX = p.x
+      if (p.x > maxX) maxX = p.x
+      if (p.y < minY) minY = p.y
+      if (p.y > maxY) maxY = p.y
     }
   }
-  return {
-    minX: Math.min(...xs),
-    minY: Math.min(...ys),
-    maxX: Math.max(...xs),
-    maxY: Math.max(...ys),
-  }
+  if (minX === Infinity) return { minX: 0, minY: 0, maxX: 0, maxY: 0 }
+  return { minX, minY, maxX, maxY }
 }
 
 export function normalize(
@@ -71,16 +76,25 @@ export function normalize(
   size: number,
 ): { strokes: Stroke[]; scale: number; offset: { x: number; y: number } } {
   const b = boundsOf(strokes)
-  const w = Math.max(b.maxX - b.minX, 1e-6)
-  const h = Math.max(b.maxY - b.minY, 1e-6)
-  const scale = size / Math.max(w, h)
+  const hasPoints = strokes.some((s) => s.length > 0)
+  const span = Math.max(b.maxX - b.minX, b.maxY - b.minY)
+  const scale = span > 1e-6 ? size / span : 1
   const offset = {
     x: size / 2 - ((b.minX + b.maxX) / 2) * scale,
     y: size / 2 - ((b.minY + b.maxY) / 2) * scale,
+  }
+  if (!hasPoints) {
+    return { strokes: [], scale, offset: { x: size / 2, y: size / 2 } }
   }
   return {
     strokes: strokes.map((s) => s.map((p) => ({ x: p.x * scale + offset.x, y: p.y * scale + offset.y }))),
     scale,
     offset,
   }
+}
+
+export function toUnitSpace(strokes: Stroke[], canvasSize: number = CALIBRATION.CANVAS_SIZE): Stroke[] {
+  return strokes.map((s) =>
+    smooth(s, CALIBRATION.SMOOTH_WINDOW).map((p) => ({ x: p.x / canvasSize, y: p.y / canvasSize })),
+  )
 }

@@ -7,7 +7,7 @@ export type Stroke = Point[]
 
 export interface KanaStroke {
   number: number
-  points: Point[]
+  points: Stroke
 }
 
 export interface KanaData {
