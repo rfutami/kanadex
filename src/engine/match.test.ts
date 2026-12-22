@@ -24,6 +24,21 @@ describe('scoreShape', () => {
     const far: Stroke = curve.map((p) => ({ x: p.x + 0.5, y: p.y + 0.5 }))
     expect(scoreShape(far, curve)).toBeLessThan(30)
   })
+
+  it('un trazo parcial corto no puntúa alto', () => {
+    const partial: Stroke = [curve[0], curve[1]]
+    expect(scoreShape(partial, curve)).toBeLessThan(60)
+  })
+
+  it('trazo vacío devuelve 0 sin NaN', () => {
+    expect(scoreShape([], curve)).toBe(0)
+  })
+
+  it('referencia de un punto usa la distancia al punto', () => {
+    const point: Stroke = [{ x: 0.5, y: 0.5 }]
+    expect(scoreShape(point, point)).toBeCloseTo(100, 5)
+    expect(scoreShape([{ x: 0.9, y: 0.9 }], point)).toBeLessThan(50)
+  })
 })
 
 describe('scoreDirection', () => {
@@ -39,6 +54,10 @@ describe('scoreDirection', () => {
   it('un trazo de un punto devuelve 0 sin lanzar', () => {
     expect(scoreDirection([{ x: 0.5, y: 0.5 }], curve)).toBe(0)
   })
+
+  it('trazo de longitud cero devuelve 0', () => {
+    expect(scoreDirection([{ x: 0.5, y: 0.5 }, { x: 0.5, y: 0.5 }], curve)).toBe(0)
+  })
 })
 
 describe('scorePosition', () => {
@@ -49,6 +68,16 @@ describe('scorePosition', () => {
   it('muy desplazado puntúa bajo', () => {
     const shifted: Stroke = curve.map((p) => ({ x: p.x + 0.4, y: p.y + 0.4 }))
     expect(scorePosition(shifted, curve)).toBeLessThan(60)
+  })
+
+  it('trazo horizontal con ligero temblor no se penaliza', () => {
+    const straight: Stroke = [{ x: 0.1, y: 0.5 }, { x: 0.7, y: 0.5 }]
+    const jitter: Stroke = [{ x: 0.1, y: 0.5 }, { x: 0.4, y: 0.52 }, { x: 0.7, y: 0.49 }]
+    expect(scorePosition(jitter, straight)).toBeGreaterThan(85)
+  })
+
+  it('trazo vacío devuelve 0', () => {
+    expect(scorePosition([], curve)).toBe(0)
   })
 })
 
@@ -61,6 +90,13 @@ describe('analyzeStrokes', () => {
   it('detecta orden invertido', () => {
     const results = analyzeStrokes([kana.strokes[1].points, kana.strokes[0].points], kana)
     expect(results.some((r) => !r.orderOk)).toBe(true)
+  })
+
+  it('devuelve una entrada por trazo del usuario, aunque sobre uno', () => {
+    const extra: Stroke = [{ x: 0.1, y: 0.1 }, { x: 0.2, y: 0.2 }]
+    const results = analyzeStrokes([kana.strokes[0].points, kana.strokes[1].points, extra], kana)
+    expect(results).toHaveLength(3)
+    expect(results[2]).toMatchObject({ index: 2, matchedRef: -1, orderOk: false, overall: 0 })
   })
 })
 

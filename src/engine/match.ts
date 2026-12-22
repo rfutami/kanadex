@@ -6,22 +6,40 @@ function clamp(v: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, v))
 }
 
-function pointToSegmentDistance(p: Point, a: Point, b: Point): number {
+interface Projection {
+  distance: number
+  tx: number
+  ty: number
+}
+
+function projectOnSegment(p: Point, a: Point, b: Point): Projection {
   const dx = b.x - a.x
   const dy = b.y - a.y
   const lenSq = dx * dx + dy * dy
-  if (lenSq === 0) return Math.hypot(p.x - a.x, p.y - a.y)
+  if (lenSq === 0) return { distance: Math.hypot(p.x - a.x, p.y - a.y), tx: 0, ty: 0 }
   const t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq, 0, 1)
-  return Math.hypot(p.x - (a.x + dx * t), p.y - (a.y + dy * t))
+  const len = Math.sqrt(lenSq)
+  return {
+    distance: Math.hypot(p.x - (a.x + dx * t), p.y - (a.y + dy * t)),
+    tx: dx / len,
+    ty: dy / len,
+  }
 }
 
 function minDistanceToPolyline(p: Point, polyline: Point[]): number {
+  if (polyline.length === 1) return Math.hypot(p.x - polyline[0].x, p.y - polyline[0].y)
   let best = Infinity
   for (let i = 0; i < polyline.length - 1; i++) {
-    const d = pointToSegmentDistance(p, polyline[i], polyline[i + 1])
+    const d = projectOnSegment(p, polyline[i], polyline[i + 1]).distance
     if (d < best) best = d
   }
   return best
+}
+
+function averageDistance(from: Point[], toPolyline: Point[]): number {
+  let sum = 0
+  for (const p of from) sum += minDistanceToPolyline(p, toPolyline)
+  return sum / from.length
 }
 
 function bboxDiagonal(stroke: Stroke): number {
@@ -32,10 +50,12 @@ function bboxDiagonal(stroke: Stroke): number {
 export function scoreShape(user: Stroke, ref: Stroke): number {
   const u = resample(user, CALIBRATION.RESAMPLE_N)
   const r = resample(ref, CALIBRATION.RESAMPLE_N)
-  let sum = 0
-  for (const p of u) sum += minDistanceToPolyline(p, r)
-  const avg = sum / u.length
-  const tolerance = bboxDiagonal(r) * CALIBRATION.SHAPE_TOLERANCE_FRACTION
+  if (u.length === 0 || r.length === 0) return 0
+  const avg = (averageDistance(u, r) + averageDistance(r, u)) / 2
+  const tolerance = Math.max(
+    bboxDiagonal(r) * CALIBRATION.SHAPE_TOLERANCE_FRACTION,
+    CALIBRATION.MIN_SHAPE_TOLERANCE,
+  )
   return clamp(100 - (avg / tolerance) * 100, 0, 100)
 }
 
@@ -58,16 +78,12 @@ export function scoreDirection(user: Stroke, ref: Stroke): number {
     for (let j = 0; j < r.length - 1; j++) {
       const a = r[j]
       const b = r[j + 1]
-      const dx = b.x - a.x
-      const dy = b.y - a.y
-      const lenSq = dx * dx + dy * dy
-      const t = lenSq === 0 ? 0 : clamp(((mx - a.x) * dx + (my - a.y) * dy) / lenSq, 0, 1)
-      const d = Math.hypot(mx - (a.x + dx * t), my - (a.y + dy * t))
-      if (d < best) {
-        best = d
-        const lr = Math.hypot(dx, dy) || 1
-        tx = dx / lr
-        ty = dy / lr
+      if (a.x === b.x && a.y === b.y) continue
+      const proj = projectOnSegment({ x: mx, y: my }, a, b)
+      if (proj.distance < best) {
+        best = proj.distance
+        tx = proj.tx
+        ty = proj.ty
       }
     }
     const cos = (ux / lu) * tx + (uy / lu) * ty
@@ -79,6 +95,7 @@ export function scoreDirection(user: Stroke, ref: Stroke): number {
 }
 
 export function scorePosition(user: Stroke, ref: Stroke): number {
+  if (user.length === 0 || ref.length === 0) return 0
   const bu = boundsOf([user])
   const br = boundsOf([ref])
   const cux = (bu.minX + bu.maxX) / 2
@@ -86,11 +103,12 @@ export function scorePosition(user: Stroke, ref: Stroke): number {
   const crx = (br.minX + br.maxX) / 2
   const cry = (br.minY + br.maxY) / 2
   const offset = Math.hypot(cux - crx, cuy - cry)
-  const au = Math.max(bu.maxX - bu.minX, 1e-6) * Math.max(bu.maxY - bu.minY, 1e-6)
-  const ar = Math.max(br.maxX - br.minX, 1e-6) * Math.max(br.maxY - br.minY, 1e-6)
-  const sizeRatio = Math.min(au, ar) / Math.max(au, ar)
-  const posScore = clamp((1 - offset * 1.4) * 100, 0, 100)
-  return posScore * (0.5 + 0.5 * sizeRatio)
+  const du = Math.hypot(bu.maxX - bu.minX, bu.maxY - bu.minY)
+  const dr = Math.hypot(br.maxX - br.minX, br.maxY - br.minY)
+  const sizeRatio = Math.min(du, dr) / Math.max(du, dr, 1e-6)
+  const posScore = clamp((1 - offset * CALIBRATION.POSITION_OFFSET_PENALTY) * 100, 0, 100)
+  const floor = CALIBRATION.POSITION_SIZE_FLOOR
+  return posScore * (floor + (1 - floor) * sizeRatio)
 }
 
 export function buildStrokeResult(
@@ -122,14 +140,25 @@ export function analyzeStrokes(userStrokes: Stroke[], kana: KanaData): StrokeRes
   candidates.sort((a, b) => b.shape - a.shape)
   const usedUser = new Set<number>()
   const usedRef = new Set<number>()
-  const results: StrokeResult[] = []
+  const byIndex = new Map<number, StrokeResult>()
   for (const c of candidates) {
     if (usedUser.has(c.u) || usedRef.has(c.r)) continue
     usedUser.add(c.u)
     usedRef.add(c.r)
     const direction = scoreDirection(userStrokes[c.u], kana.strokes[c.r].points)
     const position = scorePosition(userStrokes[c.u], kana.strokes[c.r].points)
-    results.push(buildStrokeResult(c.u, c.r, c.shape, direction, position))
+    byIndex.set(c.u, buildStrokeResult(c.u, c.r, c.shape, direction, position))
   }
-  return results.sort((a, b) => a.index - b.index)
+  return userStrokes.map(
+    (_, i) =>
+      byIndex.get(i) ?? {
+        index: i,
+        matchedRef: -1,
+        orderOk: false,
+        shape: 0,
+        direction: 0,
+        position: 0,
+        overall: 0,
+      },
+  )
 }
