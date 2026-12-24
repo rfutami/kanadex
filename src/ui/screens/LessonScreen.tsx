@@ -46,6 +46,7 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
   const busyRef = useRef(false)
   const [mode, setMode] = useState<Mode>('guided')
   const [phase, setPhase] = useState<'lesson' | 'quiz'>('lesson')
+  const [pendingCaught, setPendingCaught] = useState<PokemonData[]>([])
   const [strokes, setStrokes] = useState<Stroke[]>([])
   const [feedback, setFeedback] = useState<StrokeResult[] | null>(null)
   const [result, setResult] = useState<KanaResult | null>(null)
@@ -153,7 +154,9 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
           pokedex[p.id] = Date.now()
         }
         await savePokedex(pokedex)
-        if (newly.length > 0) {
+        const routeJustFinished =
+          isRouteQueue && step >= queue.length - 1 && Boolean(target.kanaGroup?.length)
+        if (newly.length > 0 && !routeJustFinished) {
           if (settings.audio) {
             for (const p of newly) speak(p.nameJP)
           }
@@ -172,7 +175,13 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
           onClose()
           return
         }
-        if (isRouteQueue && target.kanaGroup && target.kanaGroup.length > 0) {
+        if (routeJustFinished) {
+          if (newly.length > 0) {
+            if (settings.audio) {
+              for (const p of newly) speak(p.nameJP)
+            }
+            setPendingCaught(newly)
+          }
           setPhase('quiz')
           return
         }
@@ -193,7 +202,20 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
   const nameKana = pokemon ? [...new Set(normalizeNameToBaseKana(pokemon.nameJP))] : []
 
   if (phase === 'quiz' && target.kanaGroup && target.kanaGroup.length > 0) {
-    return <KnowledgeQuiz group={target.kanaGroup} settings={settings} onFinish={onClose} />
+    return (
+      <KnowledgeQuiz
+        group={target.kanaGroup}
+        settings={settings}
+        onFinish={() => {
+          if (pendingCaught.length > 0) {
+            onCaught(pendingCaught)
+            onClose()
+          } else {
+            onClose()
+          }
+        }}
+      />
+    )
   }
 
   return (

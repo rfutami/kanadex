@@ -235,6 +235,37 @@ describe('LessonScreen', () => {
     expect(onClose).not.toHaveBeenCalled()
   })
 
+  it('en el último kana de una ruta con captura, primero va a la prueba y luego celebra', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    const onCaught = vi.fn()
+    const kana = getKana('ト')!
+    await saveProgress({
+      'ト': { kanaId: 'ト', status: 'learning', bestScore: 90, freeAttempts: 2, guidedAttempts: 0, lastPracticed: 1 },
+    })
+    render(
+      <LessonScreen
+        target={{ kana, kanaQueue: [kana], kanaGroup: [kana] }}
+        settings={DEFAULT_SETTINGS}
+        onClose={onClose}
+        onCaught={onCaught}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Libre' }))
+    const canvas = getCanvas()
+    kana.strokes.forEach((_, i) => drawRefStroke(canvas, 'ト', i))
+    await user.click(screen.getByRole('button', { name: 'Terminar' }))
+    await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
+    expect(await screen.findByText('Prueba de la ruta')).toBeInTheDocument()
+    expect(onCaught).not.toHaveBeenCalled()
+    expect(onClose).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: '← Salir' }))
+    await waitFor(() => expect(onCaught).toHaveBeenCalled())
+    const caught = onCaught.mock.calls[0][0] as { id: number }[]
+    expect(caught.map((p) => p.id)).toContain(84)
+    expect(onClose).toHaveBeenCalled()
+  })
+
   it('al dominar el kana captura el Pokémon pendiente y lo notifica', async () => {
     const user = userEvent.setup()
     const onClose = vi.fn()
