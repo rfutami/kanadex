@@ -738,3 +738,38 @@ button.btn:not(:disabled):hover, .btn-group button:not(:disabled):hover { filter
   font-weight: 800;
   color: var(--muted);
 }
+
+/* --- Prueba de conocimiento de la ruta --- */
+
+.quiz-progress {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.quiz-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: linear-gradient(135deg, #fff3bf, #ffe8cc);
+  border: 3px solid #f5b301;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 4px 0 rgba(216, 140, 0, 0.35);
+}
+
+.quiz-romaji {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+}
+
+.quiz-verdict {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}

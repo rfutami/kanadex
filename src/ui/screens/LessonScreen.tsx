@@ -13,6 +13,7 @@ import { isPokemonCaught, kanaToPokemonMap } from '../../data/derive'
 import { POKEMON, byId } from '../../data/pokemon'
 import type { PokemonData } from '../../data/pokemon'
 import { Sprite } from '../Sprite'
+import { KnowledgeQuiz } from './KnowledgeQuiz'
 import type { LessonTarget } from '../types'
 import type { Settings } from '../../state/settings'
 import { speak, ttsAvailable } from '../../audio/tts'
@@ -44,6 +45,7 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
   const skipEvalRef = useRef(false)
   const busyRef = useRef(false)
   const [mode, setMode] = useState<Mode>('guided')
+  const [phase, setPhase] = useState<'lesson' | 'quiz'>('lesson')
   const [strokes, setStrokes] = useState<Stroke[]>([])
   const [feedback, setFeedback] = useState<StrokeResult[] | null>(null)
   const [result, setResult] = useState<KanaResult | null>(null)
@@ -170,6 +172,10 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
           onClose()
           return
         }
+        if (isRouteQueue && target.kanaGroup && target.kanaGroup.length > 0) {
+          setPhase('quiz')
+          return
+        }
         reset()
         setMessage(isRouteQueue ? '¡Ruta completada! 🎉' : '¡Kana dominado! Ya puedes volver.')
         return
@@ -185,6 +191,10 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
   }
 
   const nameKana = pokemon ? [...new Set(normalizeNameToBaseKana(pokemon.nameJP))] : []
+
+  if (phase === 'quiz' && target.kanaGroup && target.kanaGroup.length > 0) {
+    return <KnowledgeQuiz group={target.kanaGroup} settings={settings} onFinish={onClose} />
+  }
 
   return (
     <div className="screen lesson" onPointerDown={retryTts}>

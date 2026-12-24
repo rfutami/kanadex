@@ -49,9 +49,17 @@ export function RutasScreen({ settings, onPractice, onScriptChange }: RutasScree
     const kanaQueue = pending
       .map((c) => getKana(c))
       .filter((k): k is KanaData => k !== undefined)
+    const kanaGroup = row
+      .map(([c]) => getKana(c))
+      .filter((k): k is KanaData => k !== undefined)
     const objectiveId = KANA_MAP.get(toKatakana(first))?.[0]
     const pokemon = objectiveId !== undefined ? byId(objectiveId) : undefined
-    onPractice({ kana, pokemon, kanaQueue: kanaQueue.length > 1 ? kanaQueue : undefined })
+    onPractice({
+      kana,
+      pokemon,
+      kanaQueue: kanaQueue.length > 0 ? kanaQueue : undefined,
+      kanaGroup,
+    })
   }
 
   return (

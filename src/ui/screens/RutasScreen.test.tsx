@@ -35,13 +35,17 @@ describe('RutasScreen', () => {
     const onPractice = vi.fn()
     render(<RutasScreen settings={DEFAULT_SETTINGS} onPractice={onPractice} />)
     await user.click(await screen.findByRole('button', { name: 'Empezar ruta' }))
-    expect(onPractice).toHaveBeenCalledWith({
-      kana: expect.objectContaining({ id: 'ア' }),
-      pokemon: expect.objectContaining({ id: 15 }),
-      kanaQueue: expect.arrayContaining([expect.objectContaining({ id: 'ア' })]),
-    })
-    const target = onPractice.mock.calls[0][0] as { kanaQueue?: { id: string }[] }
+    expect(onPractice).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kana: expect.objectContaining({ id: 'ア' }),
+        pokemon: expect.objectContaining({ id: 15 }),
+        kanaQueue: expect.arrayContaining([expect.objectContaining({ id: 'ア' })]),
+        kanaGroup: expect.arrayContaining([expect.objectContaining({ id: 'ア' })]),
+      }),
+    )
+    const target = onPractice.mock.calls[0][0] as { kanaQueue?: { id: string }[]; kanaGroup?: { id: string }[] }
     expect(target.kanaQueue?.map((k) => k.id)).toEqual(['ア', 'イ', 'ウ', 'エ', 'オ'])
+    expect(target.kanaGroup?.map((k) => k.id)).toEqual(['ア', 'イ', 'ウ', 'エ', 'オ'])
   })
 
   it('salta los kana ya dominados en la ruta activa', async () => {

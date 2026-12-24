@@ -210,7 +210,7 @@ describe('LessonScreen', () => {
     const i = getKana('イ')!
     render(
       <LessonScreen
-        target={{ kana: a, kanaQueue: [a, i] }}
+        target={{ kana: a, kanaQueue: [a, i], kanaGroup: [a, i] }}
         settings={DEFAULT_SETTINGS}
         onClose={onClose}
         onCaught={() => {}}
@@ -229,7 +229,9 @@ describe('LessonScreen', () => {
     i.strokes.forEach((_, idx) => drawRefStroke(canvas, 'イ', idx))
     await user.click(screen.getByRole('button', { name: 'Terminar' }))
     await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
-    expect(await screen.findByText('¡Ruta completada! 🎉')).toBeInTheDocument()
+    expect(await screen.findByText('Prueba de la ruta')).toBeInTheDocument()
+    expect(screen.getByText('Pregunta 1/30')).toBeInTheDocument()
+    expect(['a', 'i']).toContain(document.querySelector('.quiz-romaji')?.textContent ?? '')
     expect(onClose).not.toHaveBeenCalled()
   })
 
