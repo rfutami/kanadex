@@ -382,6 +382,8 @@ button.btn-danger { background: var(--red); color: #fff; }
 
 .route-title strong { font-size: 15px; }
 
+.route-score { font-size: 12px; color: var(--muted); font-weight: 700; }
+
 .route-status-done {
   background: var(--green);
   color: #fff;

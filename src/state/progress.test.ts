@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { recordAttempt, isMastered, masteredKanaIds } from './progress'
+import { recordAttempt, isMastered, masteredKanaIds, routeScore } from './progress'
 import type { KanaProgress } from './progress'
 
 const base: KanaProgress = {
@@ -52,6 +52,31 @@ describe('recordAttempt', () => {
     expect(p.freeAttempts).toBe(0)
     p = recordAttempt(p, 'あ', 80, 'free', 2)
     expect(p.freeAttempts).toBe(1)
+  })
+})
+
+describe('routeScore', () => {
+  const row: ReadonlyArray<readonly [string, string]> = [['あ', 'a'], ['い', 'i'], ['う', 'u']]
+
+  it('promedia las mejores notas y cuenta como 0 los kana sin intentos', () => {
+    const progress = {
+      'あ': { ...base, kanaId: 'あ', bestScore: 90 },
+      'い': { ...base, kanaId: 'い', bestScore: 60 },
+    }
+    expect(routeScore(row, progress)).toBe(50)
+  })
+
+  it('redondea la media', () => {
+    const progress = {
+      'あ': { ...base, kanaId: 'あ', bestScore: 80 },
+      'い': { ...base, kanaId: 'い', bestScore: 80 },
+      'う': { ...base, kanaId: 'う', bestScore: 70 },
+    }
+    expect(routeScore(row, progress)).toBe(77)
+  })
+
+  it('devuelve 0 si no hay intentos', () => {
+    expect(routeScore(row, {})).toBe(0)
   })
 })
 

@@ -6,6 +6,7 @@ import { POKEMON, byId } from '../../data/pokemon'
 import type { PokemonData } from '../../data/pokemon'
 import { loadProgress } from '../../state/db'
 import type { KanaProgress } from '../../state/progress'
+import { routeScore } from '../../state/progress'
 import type { Settings } from '../../state/settings'
 import type { LessonTarget } from '../types'
 import { getKana } from '../../data/kana-data'
@@ -40,13 +41,16 @@ export function RutasScreen({ settings, onPractice, onScriptChange }: RutasScree
   const rows = rowsFor(settings.script)
   const firstIncomplete = rows.findIndex((row) => row.some(([c]) => progress[c]?.status !== 'mastered'))
 
-  const startRow = (rowIndex: number) => {
+  const startRow = (rowIndex: number, repeat = false) => {
     const row = rows[rowIndex]
-    const pending = row.filter(([c]) => progress[c]?.status !== 'mastered').map(([c]) => c)
-    const first = pending[0] ?? row[0][0]
+    const chars = row.map(([c]) => c)
+    const pending = chars.filter((c) => progress[c]?.status !== 'mastered')
+    const queue = repeat ? chars : pending
+    const first = queue[0] ?? chars[0]
+    if (!first) return
     const kana = getKana(first)
     if (!kana) return
-    const kanaQueue = pending
+    const kanaQueue = queue
       .map((c) => getKana(c))
       .filter((k): k is KanaData => k !== undefined)
     const kanaGroup = row
@@ -96,6 +100,7 @@ export function RutasScreen({ settings, onPractice, onScriptChange }: RutasScree
               {status === 'active' && <span className="route-status-active">En curso</span>}
               {status === 'locked' && <span className="route-status-locked" aria-label="Bloqueada">🔒</span>}
             </div>
+            <div className="route-score">Puntuación: {routeScore(row, progress)}/100</div>
             <div className="route-kana">
               {row.map(([c]) => {
                 const p = progress[c]
@@ -108,10 +113,19 @@ export function RutasScreen({ settings, onPractice, onScriptChange }: RutasScree
                 Recompensa: {rewardPokemon.map((p) => `${p.nameJP} (${p.nameOccidental})`).join(', ')}
               </div>
             )}
-            {status === 'active' && (
+            {status !== 'locked' && (
               <div className="btn-group">
-                <button type="button" className="btn btn-primary" onClick={() => startRow(i)}>
-                  Empezar ruta
+                {status === 'active' && (
+                  <button type="button" className="btn btn-primary" onClick={() => startRow(i)}>
+                    Empezar ruta
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className={`btn ${status === 'done' ? 'btn-primary' : ''}`}
+                  onClick={() => startRow(i, true)}
+                >
+                  Repetir ruta
                 </button>
               </div>
             )}

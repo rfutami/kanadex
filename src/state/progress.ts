@@ -50,6 +50,15 @@ export function recordAttempt(
   return entry
 }
 
+export function routeScore(
+  row: ReadonlyArray<readonly [string, string]>,
+  progress: Record<string, KanaProgress>,
+): number {
+  if (row.length === 0) return 0
+  const total = row.reduce((sum, [c]) => sum + (progress[c]?.bestScore ?? 0), 0)
+  return Math.round(total / row.length)
+}
+
 export function masteredKanaIds(progress: Record<string, KanaProgress>): Set<string> {
   const ids = new Set<string>()
   for (const [id, p] of Object.entries(progress)) {
