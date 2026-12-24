@@ -17,7 +17,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
 export function SettingsScreen({ settings, onChange }: SettingsScreenProps) {
   return (
     <div className="screen">
-      <h2>Ajustes</h2>
+      <h2 className="screen-title title-ajustes">Ajustes</h2>
       <label className="settings-row">
         Silabario
         <select

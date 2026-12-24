@@ -180,7 +180,7 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
     <div className="screen lesson" onPointerDown={retryTts}>
       <header className="lesson-header">
         <button type="button" className="btn" onClick={onClose}>← Volver</button>
-        <h2>{pokemon ? (isNamePractice ? `Practicar nombre de ${pokemon.nameJP}` : `Misión: capturar ${pokemon.nameJP}`) : `Lección: ${kana.id}`}</h2>
+        <h2 className="title-leccion">{pokemon ? (isNamePractice ? `Practicar nombre de ${pokemon.nameJP}` : `Misión: capturar ${pokemon.nameJP}`) : `Lección: ${kana.id}`}</h2>
       </header>
 
       {pokemon && (
@@ -201,7 +201,7 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
       )}
 
       <div className="lesson-kana">
-        <span className="lesson-kana-char">{kana.id}</span>
+        <span key={kana.id} className="lesson-kana-char">{kana.id}</span>
         {settings.romaji && <span className="lesson-kana-romaji">{romajiOf(kana.id)}</span>}
         {settings.audio && ttsState === 'ok' && (
           <button type="button" className="btn" aria-label="Escuchar pronunciación" onClick={() => speak(kana.id)}>🔉</button>

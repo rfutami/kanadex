@@ -32,7 +32,25 @@ body {
   color: var(--ink);
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.35)' stroke-width='5'%3E%3Ccircle cx='35' cy='35' r='22'/%3E%3Cpath d='M13 35h44'/%3E%3Ccircle cx='35' cy='35' r='8'/%3E%3Ccircle cx='105' cy='105' r='22'/%3E%3Cpath d='M83 105h44'/%3E%3Ccircle cx='105' cy='105' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  animation: bg-drift 14s linear infinite;
+}
+
+@keyframes bg-drift {
+  from { background-position: 0 0; }
+  to { background-position: 140px 140px; }
+}
+
 .app {
+  position: relative;
+  z-index: 1;
   max-width: 480px;
   margin: 0 auto;
   min-height: 100dvh;
@@ -535,3 +553,110 @@ button.btn-danger { background: var(--red); color: #fff; }
 .review-romaji { color: var(--muted); font-weight: 700; }
 
 .review-score { color: var(--red); font-weight: 900; }
+
+/* --- Nivel 2: títulos con icono, animaciones y confeti --- */
+
+.screen-title { display: flex; align-items: center; gap: 8px; }
+.title-rutas::before { content: '🗺️'; }
+.title-repaso::before { content: '🔁'; }
+.title-ajustes::before { content: '⚙️'; }
+.title-leccion::before { content: '🎯'; }
+
+.pokemon-card { position: relative; }
+
+.pokemon-card-caught::after {
+  content: '⭐';
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 11px;
+}
+
+.pokemon-card-catchable::after {
+  content: '✨';
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 11px;
+  animation: twinkle 1.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.4); opacity: 1; }
+}
+
+.result-panel, .feedback, .lesson-pokemon {
+  animation: pop-in 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.lesson-kana-char {
+  display: inline-block;
+  animation: pop-in 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.tab-active .tab-icon { animation: tab-bounce 0.4s ease; }
+
+@keyframes tab-bounce {
+  0% { transform: scale(1) translateY(0); }
+  40% { transform: scale(1.3) translateY(-4px); }
+  100% { transform: scale(1.15) translateY(0); }
+}
+
+button.btn:not(:disabled):hover, .btn-group button:not(:disabled):hover { filter: brightness(1.05); }
+
+.capture-card { animation: bounce-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+@keyframes bounce-in {
+  0% { transform: scale(0.55) rotate(-5deg); opacity: 0; }
+  60% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.capture-artwork { animation: wiggle 1.4s ease-in-out 0.5s infinite; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.confetti {
+  position: absolute;
+  font-size: 26px;
+  pointer-events: none;
+  opacity: 0.95;
+  animation: float-up 2.6s ease-in-out infinite;
+}
+
+.confetti-1 { top: 12%; left: 12%; }
+.confetti-2 { top: 22%; right: 10%; animation-delay: 0.4s; font-size: 20px; }
+.confetti-3 { bottom: 18%; left: 8%; animation-delay: 0.8s; font-size: 22px; }
+.confetti-4 { bottom: 12%; right: 14%; animation-delay: 1.2s; }
+.confetti-5 { top: 8%; left: 46%; animation-delay: 0.6s; font-size: 18px; }
+.confetti-6 { bottom: 30%; right: 24%; animation-delay: 1s; font-size: 18px; }
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
+  50% { transform: translateY(-10px) rotate(8deg) scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .capture-card,
+  .capture-artwork,
+  .confetti,
+  .lesson-kana-char,
+  .result-panel,
+  .feedback,
+  .lesson-pokemon,
+  .pokemon-card-catchable,
+  .pokemon-card-catchable::after,
+  .tab-active .tab-icon {
+    animation: none !important;
+  }
+}

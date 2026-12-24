@@ -32,6 +32,12 @@ export function CaptureOverlay({ pokemon, count, settings, onNext, onClose }: Ca
 
   return (
     <div className="capture-overlay" onPointerDown={retryTts}>
+      <span className="confetti confetti-1" aria-hidden="true">✨</span>
+      <span className="confetti confetti-2" aria-hidden="true">⭐</span>
+      <span className="confetti confetti-3" aria-hidden="true">🎉</span>
+      <span className="confetti confetti-4" aria-hidden="true">✨</span>
+      <span className="confetti confetti-5" aria-hidden="true">⭐</span>
+      <span className="confetti confetti-6" aria-hidden="true">🎉</span>
       <div
         className="capture-card"
         role="dialog"

@@ -51,7 +51,7 @@ export function RutasScreen({ settings, onPractice, onScriptChange }: RutasScree
 
   return (
     <div className="screen">
-      <h2>Rutas</h2>
+      <h2 className="screen-title title-rutas">Rutas</h2>
       <div className="btn-group script-switch" role="group" aria-label="Silabario">
         <button
           type="button"

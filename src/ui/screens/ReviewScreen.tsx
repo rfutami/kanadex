@@ -38,16 +38,16 @@ export function ReviewScreen({ settings, onPractice }: ReviewScreenProps) {
     .slice(0, 30)
 
   if (!loaded) {
-    return <div className="screen"><h2>Repaso</h2></div>
+    return <div className="screen"><h2 className="screen-title title-repaso">Repaso</h2></div>
   }
 
   if (weak.length === 0) {
-    return <div className="screen"><h2>Repaso</h2><p className="empty">¡Nada que repasar por ahora!</p></div>
+    return <div className="screen"><h2 className="screen-title title-repaso">Repaso</h2><p className="empty">¡Nada que repasar por ahora!</p></div>
   }
 
   return (
     <div className="screen">
-      <h2>Repaso</h2>
+      <h2 className="screen-title title-repaso">Repaso</h2>
       <p className="pokedex-sub">Los kana practicados que más necesitas repasar, primero.</p>
       <div className="review-list">
         {weak.map(({ char, entry }) => (
