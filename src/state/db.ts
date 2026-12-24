@@ -73,3 +73,8 @@ export async function loadSettings(): Promise<Settings | undefined> {
 export async function saveSettings(settings: Settings): Promise<void> {
   await writeValue(DB_KEYS.settings, settings)
 }
+
+export async function resetProgress(): Promise<void> {
+  await saveProgress({})
+  await savePokedex({})
+}

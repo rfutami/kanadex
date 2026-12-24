@@ -835,3 +835,14 @@ button.btn:not(:disabled):hover, .btn-group button:not(:disabled):hover { filter
 .quiz-option-correct { background: #d3f9d8; border-color: var(--green); }
 
 .quiz-option-wrong { background: #ffe3e3; border-color: var(--red); }
+
+.settings-danger {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px dashed #e0d3b8;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+}

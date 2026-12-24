@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { loadProgress, saveProgress, loadPokedex, savePokedex, loadSettings, saveSettings } from './db'
+import { loadProgress, saveProgress, loadPokedex, savePokedex, loadSettings, saveSettings, resetProgress } from './db'
 import { DEFAULT_SETTINGS } from './settings'
 import type { KanaProgress } from './progress'
 
@@ -27,6 +27,18 @@ describe('db (respaldo localStorage sin IndexedDB)', () => {
     expect(await loadSettings()).toBeUndefined()
     await saveSettings(DEFAULT_SETTINGS)
     expect(await loadSettings()).toEqual(DEFAULT_SETTINGS)
+  })
+
+  it('resetProgress borra progreso y pokédex pero conserva ajustes', async () => {
+    await saveProgress({
+      'ア': { kanaId: 'ア', status: 'mastered', bestScore: 90, freeAttempts: 3, guidedAttempts: 0, lastPracticed: 1 },
+    })
+    await savePokedex({ '25': 123 })
+    await saveSettings({ ...DEFAULT_SETTINGS, severity: 'child' })
+    await resetProgress()
+    expect(await loadProgress()).toEqual({})
+    expect(await loadPokedex()).toEqual({})
+    expect(await loadSettings()).toMatchObject({ severity: 'child' })
   })
 
   it('si IndexedDB falla, lee del respaldo localStorage', async () => {

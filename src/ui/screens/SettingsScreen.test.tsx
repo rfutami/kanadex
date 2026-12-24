@@ -1,8 +1,13 @@
-import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SettingsScreen } from './SettingsScreen'
 import { DEFAULT_SETTINGS } from '../../state/settings'
+import { loadPokedex, loadProgress, loadSettings, savePokedex, saveProgress, saveSettings } from '../../state/db'
+
+beforeEach(() => {
+  localStorage.clear()
+})
 
 describe('SettingsScreen', () => {
   it('emite los cambios de cada control', async () => {
@@ -32,5 +37,29 @@ describe('SettingsScreen', () => {
     expect(screen.getByLabelText('Severidad')).toHaveValue('child')
     expect(screen.getByLabelText('Audio')).not.toBeChecked()
     expect(screen.getByText(/KanjiVG/)).toBeInTheDocument()
+  })
+
+  it('borra el progreso tras confirmar y conserva los ajustes', async () => {
+    const user = userEvent.setup()
+    await saveProgress({
+      'ア': { kanaId: 'ア', status: 'mastered', bestScore: 90, freeAttempts: 3, guidedAttempts: 0, lastPracticed: 1 },
+    })
+    await savePokedex({ '25': 123 })
+    await saveSettings({ ...DEFAULT_SETTINGS, severity: 'child' })
+    render(<SettingsScreen settings={DEFAULT_SETTINGS} onChange={() => {}} />)
+    expect(screen.queryByRole('button', { name: 'Sí, borrar todo' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Borrar progreso' }))
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }))
+    expect(await loadProgress()).not.toEqual({})
+
+    await user.click(screen.getByRole('button', { name: 'Borrar progreso' }))
+    await user.click(screen.getByRole('button', { name: 'Sí, borrar todo' }))
+    await waitFor(async () => {
+      expect(await loadProgress()).toEqual({})
+      expect(await loadPokedex()).toEqual({})
+    })
+    expect(await loadSettings()).toMatchObject({ severity: 'child' })
+    expect(await screen.findByText(/Progreso borrado/)).toBeInTheDocument()
   })
 })
