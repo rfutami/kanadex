@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { PokemonData } from '../../data/pokemon'
 import { Sprite } from '../Sprite'
 import { speak, ttsAvailable } from '../../audio/tts'
+import { playSfx } from '../../audio/sfx'
 import type { Settings } from '../../state/settings'
 
 interface CaptureOverlayProps {
@@ -24,6 +25,10 @@ export function CaptureOverlay({ pokemon, count, settings, onNext, onClose }: Ca
     return () => {
       cancelled = true
     }
+  }, [settings.audio])
+
+  useEffect(() => {
+    if (settings.audio) playSfx('capture')
   }, [settings.audio])
   const retryTts = () => {
     if (!settings.audio || ttsState !== 'unavailable') return
@@ -48,6 +53,7 @@ export function CaptureOverlay({ pokemon, count, settings, onNext, onClose }: Ca
         }}
       >
         <div className="capture-title">¡Bien escrito!</div>
+        <span className="capture-ball" aria-hidden="true" />
         <Sprite src={pokemon.artworkUrl} alt={pokemon.nameOccidental} className="capture-artwork" />
         <div className="capture-name" id="capture-title">¡{pokemon.nameJP} capturado!</div>
         <div className="capture-sub">

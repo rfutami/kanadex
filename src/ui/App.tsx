@@ -7,6 +7,7 @@ import { ReviewScreen } from './screens/ReviewScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 import { LessonScreen } from './screens/LessonScreen'
 import { CaptureOverlay } from './screens/CaptureOverlay'
+import { playSfx } from '../audio/sfx'
 import { loadSettings, saveSettings } from '../state/db'
 import { DEFAULT_SETTINGS } from '../state/settings'
 import type { Settings } from '../state/settings'
@@ -32,6 +33,16 @@ export default function App() {
     if (settingsLoaded) void saveSettings(settings)
   }, [settings, settingsLoaded])
 
+  useEffect(() => {
+    if (!settings.audio) return
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      if (target?.closest('button')) playSfx('click')
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [settings.audio])
+
   const updateSettings = (patch: Partial<Settings>) => {
     dirtyRef.current = true
     setSettings((prev) => ({ ...prev, ...patch }))
@@ -55,7 +66,7 @@ export default function App() {
 
   if (lesson) {
     return (
-      <div className="app">
+      <div className="app lesson-mode">
         <main className="app-main">
           <LessonScreen
             target={lesson}
@@ -72,7 +83,7 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div className={`app tab-${tab}`}>
       <main className="app-main">
         {tab === 'pokedex' && <PokedexScreen settings={settings} onPractice={setLesson} />}
         {tab === 'rutas' && (

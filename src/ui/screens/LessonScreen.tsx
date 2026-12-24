@@ -16,6 +16,7 @@ import { Sprite } from '../Sprite'
 import type { LessonTarget } from '../types'
 import type { Settings } from '../../state/settings'
 import { speak, ttsAvailable } from '../../audio/tts'
+import { playSfx } from '../../audio/sfx'
 
 interface LessonScreenProps {
   target: LessonTarget
@@ -100,9 +101,11 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
     const position = scorePosition(prepared, refStroke.points)
     const strokeResult = buildStrokeResult(i, i, shape, direction, position)
     if (shape >= CALIBRATION.GUIDED_STROKE_PASS && direction >= CALIBRATION.GUIDED_STROKE_PASS) {
+      if (settings.audio) playSfx('correct')
       setFeedback((prev) => [...(prev ?? []).slice(0, i), strokeResult])
       setMessage(i + 1 < kana.strokes.length ? `Trazo ${i + 1} correcto — sigue con el ${i + 2}` : '¡Todos los trazos hechos!')
     } else {
+      if (settings.audio) playSfx('wrong')
       setMessage(`Trazo ${i + 1}: repasa la forma y la dirección`)
       skipEvalRef.current = true
       canvasRef.current?.undo()
