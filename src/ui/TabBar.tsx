@@ -5,11 +5,11 @@ interface TabBarProps {
   onChange(tab: Tab): void
 }
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'pokedex', label: 'Pokédex' },
-  { id: 'rutas', label: 'Rutas' },
-  { id: 'repaso', label: 'Repaso' },
-  { id: 'ajustes', label: 'Ajustes' },
+const TABS: { id: Tab; label: string; icon: string }[] = [
+  { id: 'pokedex', label: 'Pokédex', icon: '📕' },
+  { id: 'rutas', label: 'Rutas', icon: '🗺️' },
+  { id: 'repaso', label: 'Repaso', icon: '🔁' },
+  { id: 'ajustes', label: 'Ajustes', icon: '⚙️' },
 ]
 
 export function TabBar({ tab, onChange }: TabBarProps) {
@@ -23,7 +23,8 @@ export function TabBar({ tab, onChange }: TabBarProps) {
           aria-current={tab === t.id ? 'page' : undefined}
           onClick={() => onChange(t.id)}
         >
-          {t.label}
+          <span className="tab-icon" aria-hidden="true">{t.icon}</span>
+          <span className="tab-label">{t.label}</span>
         </button>
       ))}
     </nav>
