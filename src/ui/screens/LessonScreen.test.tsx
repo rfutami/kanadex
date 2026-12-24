@@ -152,7 +152,7 @@ describe('LessonScreen', () => {
     const ka = getKana('か')!
     render(
       <LessonScreen
-        target={{ kana: hira, pokemon: byId(25)!, kanaQueue: [hira, ka] }}
+        target={{ kana: hira, pokemon: byId(25)!, kanaQueue: [hira, ka], practiceName: true }}
         settings={DEFAULT_SETTINGS}
         onClose={onClose}
         onCaught={onCaught}
@@ -183,7 +183,7 @@ describe('LessonScreen', () => {
     const kana = getKana('ひ')!
     render(
       <LessonScreen
-        target={{ kana, pokemon: byId(25)!, kanaQueue: [kana, getKana('か')!] }}
+        target={{ kana, pokemon: byId(25)!, kanaQueue: [kana, getKana('か')!], practiceName: true }}
         settings={DEFAULT_SETTINGS}
         onClose={onClose}
         onCaught={() => {}}
@@ -196,6 +196,40 @@ describe('LessonScreen', () => {
     await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
     expect(await screen.findByText(/Nota mínima: 80/)).toBeInTheDocument()
     expect(screen.queryByText(/Siguiente/)).not.toBeInTheDocument()
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('en una ruta avanza automáticamente al siguiente kana del grupo y actualiza el Pokémon objetivo', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    const saved = (kanaId: string): KanaProgress => ({
+      kanaId, status: 'learning', bestScore: 90, freeAttempts: 2, guidedAttempts: 0, lastPracticed: 1,
+    })
+    await saveProgress({ 'ア': saved('ア'), 'イ': saved('イ') })
+    const a = getKana('ア')!
+    const i = getKana('イ')!
+    render(
+      <LessonScreen
+        target={{ kana: a, kanaQueue: [a, i] }}
+        settings={DEFAULT_SETTINGS}
+        onClose={onClose}
+        onCaught={() => {}}
+      />,
+    )
+    expect(screen.getByText('Misión: capturar スピアー')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Libre' }))
+    const canvas = getCanvas()
+    a.strokes.forEach((_, idx) => drawRefStroke(canvas, 'ア', idx))
+    await user.click(screen.getByRole('button', { name: 'Terminar' }))
+    await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
+    expect(await screen.findByText('¡ア dominado! Siguiente: イ')).toBeInTheDocument()
+    expect(screen.getByText('イ', { selector: '.lesson-kana-char' })).toBeInTheDocument()
+    expect(screen.getByText('Misión: capturar ライチュウ')).toBeInTheDocument()
+    expect(screen.getByText('Kana 2/2')).toBeInTheDocument()
+    i.strokes.forEach((_, idx) => drawRefStroke(canvas, 'イ', idx))
+    await user.click(screen.getByRole('button', { name: 'Terminar' }))
+    await user.click(await screen.findByRole('button', { name: 'Continuar →' }))
+    expect(await screen.findByText('¡Ruta completada! 🎉')).toBeInTheDocument()
     expect(onClose).not.toHaveBeenCalled()
   })
 

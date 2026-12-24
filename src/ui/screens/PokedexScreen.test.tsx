@@ -44,6 +44,7 @@ describe('PokedexScreen', () => {
         kana: expect.objectContaining({ id: 'ヒ' }),
         pokemon: expect.objectContaining({ id: 25 }),
         kanaQueue: expect.arrayContaining([expect.objectContaining({ id: 'ヒ' })]),
+        practiceName: true,
       }),
     )
     const target = onPractice.mock.calls[0][0] as { kanaQueue: { id: string }[] }

@@ -38,7 +38,10 @@ describe('RutasScreen', () => {
     expect(onPractice).toHaveBeenCalledWith({
       kana: expect.objectContaining({ id: 'ア' }),
       pokemon: expect.objectContaining({ id: 15 }),
+      kanaQueue: expect.arrayContaining([expect.objectContaining({ id: 'ア' })]),
     })
+    const target = onPractice.mock.calls[0][0] as { kanaQueue?: { id: string }[] }
+    expect(target.kanaQueue?.map((k) => k.id)).toEqual(['ア', 'イ', 'ウ', 'エ', 'オ'])
   })
 
   it('salta los kana ya dominados en la ruta activa', async () => {
@@ -53,6 +56,8 @@ describe('RutasScreen', () => {
     expect(onPractice).toHaveBeenCalledWith(
       expect.objectContaining({ kana: expect.objectContaining({ id: 'ウ' }) }),
     )
+    const target = onPractice.mock.calls[0][0] as { kanaQueue?: { id: string }[] }
+    expect(target.kanaQueue?.map((k) => k.id)).toEqual(['ウ', 'エ', 'オ'])
   })
 
   it('marca como hecha una ruta completada y activa la siguiente', async () => {

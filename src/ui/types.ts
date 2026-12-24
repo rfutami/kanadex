@@ -5,4 +5,5 @@ export interface LessonTarget {
   kana: KanaData
   pokemon?: PokemonData
   kanaQueue?: KanaData[]
+  practiceName?: boolean
 }

@@ -9,8 +9,8 @@ import type { WritingCanvasHandle } from '../canvas/WritingCanvas'
 import { loadProgress, saveProgress, loadPokedex, savePokedex } from '../../state/db'
 import { recordAttempt, isMastered, masteredKanaIds } from '../../state/progress'
 import { romajiOf, normalizeNameToBaseKana, toKatakana } from '../../data/kana'
-import { isPokemonCaught } from '../../data/derive'
-import { POKEMON } from '../../data/pokemon'
+import { isPokemonCaught, kanaToPokemonMap } from '../../data/derive'
+import { POKEMON, byId } from '../../data/pokemon'
 import type { PokemonData } from '../../data/pokemon'
 import { Sprite } from '../Sprite'
 import type { LessonTarget } from '../types'
@@ -27,12 +27,19 @@ interface LessonScreenProps {
 
 type Mode = 'guided' | 'free'
 
+const KANA_MAP = kanaToPokemonMap(POKEMON)
+
 export function LessonScreen({ target, settings, onClose, onCaught }: LessonScreenProps) {
-  const { pokemon } = target
+  const { pokemon: targetPokemon } = target
   const queue = target.kanaQueue ?? [target.kana]
   const [step, setStep] = useState(0)
   const kana = queue[step] ?? target.kana
-  const isNamePractice = Boolean(target.kanaQueue)
+  const isNamePractice = Boolean(target.practiceName)
+  const isRouteQueue = Boolean(target.kanaQueue) && !isNamePractice
+  const objectiveId = isRouteQueue ? KANA_MAP.get(toKatakana(kana.id))?.[0] : undefined
+  const pokemon = isRouteQueue
+    ? (objectiveId !== undefined ? byId(objectiveId) : undefined)
+    : targetPokemon
   const canvasRef = useRef<WritingCanvasHandle>(null)
   const skipEvalRef = useRef(false)
   const busyRef = useRef(false)
@@ -164,7 +171,7 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
           return
         }
         reset()
-        setMessage('¡Kana dominado! Ya puedes volver.')
+        setMessage(isRouteQueue ? '¡Ruta completada! 🎉' : '¡Kana dominado! Ya puedes volver.')
         return
       }
       const needed = mode === 'free' ? CALIBRATION.MASTERY_FREE_ATTEMPTS : CALIBRATION.MASTERY_GUIDED_ATTEMPTS
@@ -206,6 +213,9 @@ export function LessonScreen({ target, settings, onClose, onCaught }: LessonScre
       <div className="lesson-kana">
         <span key={kana.id} className="lesson-kana-char">{kana.id}</span>
         {settings.romaji && <span className="lesson-kana-romaji">{romajiOf(kana.id)}</span>}
+        {queue.length > 1 && (
+          <span className="lesson-step">Kana {step + 1}/{queue.length}</span>
+        )}
         {settings.audio && ttsState === 'ok' && (
           <button type="button" className="btn" aria-label="Escuchar pronunciación" onClick={() => speak(kana.id)}>🔉</button>
         )}

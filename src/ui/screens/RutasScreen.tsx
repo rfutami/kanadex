@@ -9,6 +9,7 @@ import type { KanaProgress } from '../../state/progress'
 import type { Settings } from '../../state/settings'
 import type { LessonTarget } from '../types'
 import { getKana } from '../../data/kana-data'
+import type { KanaData } from '../../engine/types'
 
 interface RutasScreenProps {
   settings: Settings
@@ -41,12 +42,16 @@ export function RutasScreen({ settings, onPractice, onScriptChange }: RutasScree
 
   const startRow = (rowIndex: number) => {
     const row = rows[rowIndex]
-    const target = row.find(([c]) => progress[c]?.status !== 'mastered') ?? row[0]
-    const kana = getKana(target[0])
+    const pending = row.filter(([c]) => progress[c]?.status !== 'mastered').map(([c]) => c)
+    const first = pending[0] ?? row[0][0]
+    const kana = getKana(first)
     if (!kana) return
-    const objectiveId = KANA_MAP.get(toKatakana(target[0]))?.[0]
+    const kanaQueue = pending
+      .map((c) => getKana(c))
+      .filter((k): k is KanaData => k !== undefined)
+    const objectiveId = KANA_MAP.get(toKatakana(first))?.[0]
     const pokemon = objectiveId !== undefined ? byId(objectiveId) : undefined
-    onPractice({ kana, pokemon })
+    onPractice({ kana, pokemon, kanaQueue: kanaQueue.length > 1 ? kanaQueue : undefined })
   }
 
   return (

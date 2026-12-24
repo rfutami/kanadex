@@ -728,3 +728,13 @@ button.btn:not(:disabled):hover, .btn-group button:not(:disabled):hover { filter
   .capture-ball { display: none; }
   .capture-artwork { animation: none !important; }
 }
+
+.lesson-step {
+  background: #fff;
+  border: 2px solid var(--card-border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}

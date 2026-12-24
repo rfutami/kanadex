@@ -37,7 +37,7 @@ export function PokedexScreen({ settings, onPractice }: PokedexScreenProps) {
       const queue = chars
         .map((c) => getKana(c))
         .filter((k): k is KanaData => k !== undefined)
-      if (queue.length > 0) onPractice({ kana: queue[0], pokemon: p, kanaQueue: queue })
+      if (queue.length > 0) onPractice({ kana: queue[0], pokemon: p, kanaQueue: queue, practiceName: true })
       return
     }
     const nextKana = remaining[0] ?? normalizeNameToBaseKana(p.nameJP)[0]
