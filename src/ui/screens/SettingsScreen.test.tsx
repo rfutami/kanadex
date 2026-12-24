@@ -15,8 +15,8 @@ describe('SettingsScreen', () => {
     expect(onChange).toHaveBeenLastCalledWith({ strokeOrder: false })
     await user.click(screen.getByLabelText('Audio'))
     expect(onChange).toHaveBeenLastCalledWith({ audio: false })
-    await user.selectOptions(screen.getByLabelText('Silabario'), 'katakana')
-    expect(onChange).toHaveBeenLastCalledWith({ script: 'katakana' })
+    await user.selectOptions(screen.getByLabelText('Silabario'), 'hiragana')
+    expect(onChange).toHaveBeenLastCalledWith({ script: 'hiragana' })
     await user.selectOptions(screen.getByLabelText('Severidad'), 'child')
     expect(onChange).toHaveBeenLastCalledWith({ severity: 'child' })
   })
@@ -24,11 +24,11 @@ describe('SettingsScreen', () => {
   it('refleja los ajustes recibidos', () => {
     render(
       <SettingsScreen
-        settings={{ ...DEFAULT_SETTINGS, script: 'katakana', severity: 'child', audio: false }}
+        settings={{ ...DEFAULT_SETTINGS, script: 'hiragana', severity: 'child', audio: false }}
         onChange={() => {}}
       />,
     )
-    expect(screen.getByLabelText('Silabario')).toHaveValue('katakana')
+    expect(screen.getByLabelText('Silabario')).toHaveValue('hiragana')
     expect(screen.getByLabelText('Severidad')).toHaveValue('child')
     expect(screen.getByLabelText('Audio')).not.toBeChecked()
     expect(screen.getByText(/KanjiVG/)).toBeInTheDocument()

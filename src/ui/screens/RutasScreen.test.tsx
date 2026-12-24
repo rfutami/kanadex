@@ -21,21 +21,22 @@ beforeEach(() => {
 })
 
 describe('RutasScreen', () => {
-  it('muestra las 10 rutas con la primera activa y sus recompensas', async () => {
+  it('por defecto muestra las 10 rutas en katakana con la primera activa y sus recompensas', async () => {
     render(<RutasScreen settings={DEFAULT_SETTINGS} onPractice={() => {}} />)
-    expect(await screen.findByText('Ruta 1 — あ い う え お')).toBeInTheDocument()
+    expect(await screen.findByText('Ruta 1 — ア イ ウ エ オ')).toBeInTheDocument()
     expect(screen.getAllByText(/^Ruta \d+ — /)).toHaveLength(10)
     expect(screen.getByText('En curso')).toBeInTheDocument()
     expect(screen.getAllByText(/フシギソウ/).length).toBeGreaterThan(0)
+    expect(screen.getByRole('button', { name: 'Katakana' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('Empezar ruta practica el primer kana pendiente con su Pokémon recompensa', async () => {
+  it('Empezar ruta practica el primer kana pendiente con un Pokémon que lo contiene', async () => {
     const user = userEvent.setup()
     const onPractice = vi.fn()
     render(<RutasScreen settings={DEFAULT_SETTINGS} onPractice={onPractice} />)
     await user.click(await screen.findByRole('button', { name: 'Empezar ruta' }))
     expect(onPractice).toHaveBeenCalledWith({
-      kana: expect.objectContaining({ id: 'あ' }),
+      kana: expect.objectContaining({ id: 'ア' }),
       pokemon: expect.objectContaining({ id: 15 }),
     })
   })
@@ -43,20 +44,20 @@ describe('RutasScreen', () => {
   it('salta los kana ya dominados en la ruta activa', async () => {
     const user = userEvent.setup()
     const onPractice = vi.fn()
-    await saveProgress({ 'あ': mastered('あ'), 'い': mastered('い') })
+    await saveProgress({ 'ア': mastered('ア'), 'イ': mastered('イ') })
     render(<RutasScreen settings={DEFAULT_SETTINGS} onPractice={onPractice} />)
     await waitFor(() => {
       expect(document.querySelectorAll('.chip-mastered')).toHaveLength(2)
     })
     await user.click(screen.getByRole('button', { name: 'Empezar ruta' }))
     expect(onPractice).toHaveBeenCalledWith(
-      expect.objectContaining({ kana: expect.objectContaining({ id: 'う' }) }),
+      expect.objectContaining({ kana: expect.objectContaining({ id: 'ウ' }) }),
     )
   })
 
   it('marca como hecha una ruta completada y activa la siguiente', async () => {
     const stored: Record<string, KanaProgress> = {}
-    for (const c of ['あ', 'い', 'う', 'え', 'お']) stored[c] = mastered(c)
+    for (const c of ['ア', 'イ', 'ウ', 'エ', 'オ']) stored[c] = mastered(c)
     await saveProgress(stored)
     render(<RutasScreen settings={DEFAULT_SETTINGS} onPractice={() => {}} />)
     expect((await screen.findAllByText('✓ hecha')).length).toBeGreaterThan(0)
@@ -66,7 +67,7 @@ describe('RutasScreen', () => {
 
   it('con todo el silabario dominado todas las rutas están hechas', async () => {
     const stored: Record<string, KanaProgress> = {}
-    for (const c of allKanaChars('hiragana')) stored[c] = mastered(c)
+    for (const c of allKanaChars('katakana')) stored[c] = mastered(c)
     await saveProgress(stored)
     render(<RutasScreen settings={DEFAULT_SETTINGS} onPractice={() => {}} />)
     expect(await screen.findAllByText('✓ hecha')).toHaveLength(10)
@@ -74,9 +75,19 @@ describe('RutasScreen', () => {
     expect(screen.queryByRole('button', { name: 'Empezar ruta' })).not.toBeInTheDocument()
   })
 
-  it('en katakana muestra las rutas y chips en katakana', async () => {
-    render(<RutasScreen settings={{ ...DEFAULT_SETTINGS, script: 'katakana' }} onPractice={() => {}} />)
-    expect(await screen.findByText('Rutas · Katakana')).toBeInTheDocument()
-    expect(screen.getByText('Ruta 1 — ア イ ウ エ オ')).toBeInTheDocument()
+  it('muestra hiragana si el ajuste lo indica y permite cambiar de silabario desde la cabecera', async () => {
+    const user = userEvent.setup()
+    const onScriptChange = vi.fn()
+    render(
+      <RutasScreen
+        settings={{ ...DEFAULT_SETTINGS, script: 'hiragana' }}
+        onPractice={() => {}}
+        onScriptChange={onScriptChange}
+      />,
+    )
+    expect(await screen.findByText('Ruta 1 — あ い う え お')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Hiragana' })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('button', { name: 'Katakana' }))
+    expect(onScriptChange).toHaveBeenCalledWith('katakana')
   })
 })

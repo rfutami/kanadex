@@ -75,7 +75,13 @@ export default function App() {
     <div className="app">
       <main className="app-main">
         {tab === 'pokedex' && <PokedexScreen settings={settings} onPractice={setLesson} />}
-        {tab === 'rutas' && <RutasScreen settings={settings} onPractice={setLesson} />}
+        {tab === 'rutas' && (
+          <RutasScreen
+            settings={settings}
+            onPractice={setLesson}
+            onScriptChange={(script) => updateSettings({ script })}
+          />
+        )}
         {tab === 'repaso' && <ReviewScreen settings={settings} onPractice={setLesson} />}
         {tab === 'ajustes' && <SettingsScreen settings={settings} onChange={updateSettings} />}
       </main>

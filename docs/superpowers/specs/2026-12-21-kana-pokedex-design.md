@@ -15,7 +15,7 @@ Estado: aprobada por el usuario
 
 ### Flujo principal
 
-1. **Rutas (currículo):** los kana se aprenden en orden clásico gojūon (あいうえお → かきくけこ → …). Cada ruta cubre una fila de kana y promete como recompensa los Pokémon cuyos nombres usan esos kana. Hiragana y katakana son rutas separadas y seleccionables.
+1. **Rutas (currículo):** los kana se aprenden en orden clásico gojūon (あいうえお → かきくけこ → …). Cada ruta cubre una fila de kana y promete como recompensa los Pokémon cuyos nombres usan esos kana. Hiragana y katakana son rutas separadas y seleccionables. El silabario por defecto es **katakana** (los nombres de Pokémon están en katakana); se cambia en Ajustes o con el selector de la cabecera de Rutas.
 2. **Lección por kana:** se presenta el kana con su romaji, sonido (TTS japonés) y un Pokémon objetivo. El usuario practica en dos modos:
    - **Trazado guiado:** el kana aparece como plantilla con números de orden de trazos; el usuario calca encima. Feedback inmediato por trazo (orden y dirección); se puede reintentar.
    - **Escritura libre:** lienzo vacío, se escribe sin ayuda; al pulsar "Terminar" se evalúa y se muestra la nota con los trazos marcados en verde/naranja/rojo.

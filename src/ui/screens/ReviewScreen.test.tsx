@@ -20,10 +20,10 @@ beforeEach(() => {
 })
 
 describe('ReviewScreen', () => {
-  it('lista kana flojos ordenados por nota', async () => {
+  it('lista kana flojos ordenados por nota (katakana por defecto)', async () => {
     await saveProgress({
-      'あ': entry('あ', 45, 1),
-      'い': entry('い', 20, 1),
+      'ア': entry('ア', 45, 1),
+      'イ': entry('イ', 20, 1),
     })
     render(<ReviewScreen settings={DEFAULT_SETTINGS} onPractice={() => {}} />)
     const labels = (await screen.findAllByText(/—/)).map((el) => el.textContent)
@@ -32,8 +32,8 @@ describe('ReviewScreen', () => {
 
   it('prioriza kana estancos (sin practicar en 3 días)', async () => {
     await saveProgress({
-      'あ': entry('あ', 90, 1),
-      'い': entry('い', 45, Date.now()),
+      'ア': entry('ア', 90, 1),
+      'イ': entry('イ', 45, Date.now()),
     })
     render(<ReviewScreen settings={DEFAULT_SETTINGS} onPractice={() => {}} />)
     const labels = (await screen.findAllByText(/—/)).map((el) => el.textContent)
@@ -43,8 +43,8 @@ describe('ReviewScreen', () => {
 
   it('excluye los kana dominados', async () => {
     await saveProgress({
-      'あ': entry('あ', 90, 1, { freeAttempts: 3, status: 'mastered' }),
-      'い': entry('い', 20, 1),
+      'ア': entry('ア', 90, 1, { freeAttempts: 3, status: 'mastered' }),
+      'イ': entry('イ', 20, 1),
     })
     render(<ReviewScreen settings={DEFAULT_SETTINGS} onPractice={() => {}} />)
     const labels = (await screen.findAllByText(/—/)).map((el) => el.textContent)
@@ -54,22 +54,22 @@ describe('ReviewScreen', () => {
   it('al pulsar un kana llama a onPractice con ese kana', async () => {
     const user = userEvent.setup()
     const onPractice = vi.fn()
-    await saveProgress({ 'い': entry('い', 20, 1) })
+    await saveProgress({ 'イ': entry('イ', 20, 1) })
     render(<ReviewScreen settings={DEFAULT_SETTINGS} onPractice={onPractice} />)
     await user.click(await screen.findByRole('button', { name: /\(i\)/ }))
     expect(onPractice).toHaveBeenCalledWith({
-      kana: expect.objectContaining({ id: 'い' }),
+      kana: expect.objectContaining({ id: 'イ' }),
     })
   })
 
-  it('en katakana solo muestra el progreso katakana', async () => {
+  it('en hiragana solo muestra el progreso hiragana', async () => {
     await saveProgress({
       'あ': entry('あ', 30, 1),
       'ア': entry('ア', 60, 1),
     })
-    render(<ReviewScreen settings={{ ...DEFAULT_SETTINGS, script: 'katakana' }} onPractice={() => {}} />)
+    render(<ReviewScreen settings={{ ...DEFAULT_SETTINGS, script: 'hiragana' }} onPractice={() => {}} />)
     const labels = (await screen.findAllByText(/—/)).map((el) => el.textContent)
-    expect(labels).toEqual(['(a) — 60/100'])
+    expect(labels).toEqual(['(a) — 30/100'])
   })
 
   it('sin kana practicados muestra el estado vacío', async () => {
@@ -80,7 +80,7 @@ describe('ReviewScreen', () => {
 
   it('como máximo lista 30 kana', async () => {
     const stored: Record<string, ReturnType<typeof entry>> = {}
-    allKanaChars('hiragana').forEach((c, i) => {
+    allKanaChars('katakana').forEach((c, i) => {
       stored[c] = entry(c, 10 + i, Date.now())
     })
     await saveProgress(stored)
@@ -89,7 +89,7 @@ describe('ReviewScreen', () => {
   })
 
   it('oculta el romaji si el ajuste está desactivado', async () => {
-    await saveProgress({ 'い': entry('い', 20, 1) })
+    await saveProgress({ 'イ': entry('イ', 20, 1) })
     render(<ReviewScreen settings={{ ...DEFAULT_SETTINGS, romaji: false }} onPractice={() => {}} />)
     expect(await screen.findByText('20/100')).toBeInTheDocument()
     expect(screen.queryByText(/\(i\)/)).not.toBeInTheDocument()

@@ -9,7 +9,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  script: 'hiragana',
+  script: 'katakana',
   romaji: true,
   strokeOrder: true,
   audio: true,

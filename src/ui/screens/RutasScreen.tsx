@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { rowsFor, allKanaChars, toKatakana } from '../../data/kana'
+import type { Script } from '../../data/kana'
 import { kanaToPokemonMap } from '../../data/derive'
 import { POKEMON, byId } from '../../data/pokemon'
 import type { PokemonData } from '../../data/pokemon'
@@ -12,6 +13,7 @@ import { getKana } from '../../data/kana-data'
 interface RutasScreenProps {
   settings: Settings
   onPractice(target: LessonTarget): void
+  onScriptChange?(script: Script): void
 }
 
 const KANA_MAP = kanaToPokemonMap(POKEMON)
@@ -27,7 +29,7 @@ function rewardsForRow(row: ReadonlyArray<readonly [string, string]>): PokemonDa
     .filter((p): p is PokemonData => p !== undefined)
 }
 
-export function RutasScreen({ settings, onPractice }: RutasScreenProps) {
+export function RutasScreen({ settings, onPractice, onScriptChange }: RutasScreenProps) {
   const [progress, setProgress] = useState<Record<string, KanaProgress>>({})
 
   useEffect(() => {
@@ -49,7 +51,25 @@ export function RutasScreen({ settings, onPractice }: RutasScreenProps) {
 
   return (
     <div className="screen">
-      <h2>Rutas · {settings.script === 'hiragana' ? 'Hiragana' : 'Katakana'}</h2>
+      <h2>Rutas</h2>
+      <div className="btn-group script-switch" role="group" aria-label="Silabario">
+        <button
+          type="button"
+          className={`btn ${settings.script === 'hiragana' ? 'btn-primary' : ''}`}
+          aria-pressed={settings.script === 'hiragana'}
+          onClick={() => onScriptChange?.('hiragana')}
+        >
+          Hiragana
+        </button>
+        <button
+          type="button"
+          className={`btn ${settings.script === 'katakana' ? 'btn-primary' : ''}`}
+          aria-pressed={settings.script === 'katakana'}
+          onClick={() => onScriptChange?.('katakana')}
+        >
+          Katakana
+        </button>
+      </div>
       <p className="pokedex-sub">Cada ruta enseña una fila de kana. Al completarla, sus Pokémon pueden capturarse.</p>
       {rows.map((row, i) => {
         const status =
