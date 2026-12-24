@@ -773,3 +773,65 @@ button.btn:not(:disabled):hover, .btn-group button:not(:disabled):hover { filter
   font-size: 16px;
   font-weight: 800;
 }
+
+/* --- Prueba libre por Pokémon capturados --- */
+
+.app.tab-prueba {
+  background-color: #f6f1ff;
+  background-image: radial-gradient(rgba(121, 80, 242, 0.1) 2px, transparent 2.5px);
+}
+
+.tab-prueba .screen-title { color: #6741d9; }
+
+.title-prueba::before { content: '🧠'; }
+
+.quiz-pokemon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #fff3bf, #ffe8cc);
+  border: 3px solid #f5b301;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 4px 0 rgba(216, 140, 0, 0.35);
+}
+
+.quiz-pokemon-artwork {
+  width: 120px;
+  height: 120px;
+  border-radius: 16px;
+  background: #fff;
+  border: 3px solid #f5b301;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.quiz-option {
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 900;
+  padding: 14px 8px;
+  border-radius: 16px;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.quiz-option:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.quiz-option:disabled { cursor: default; opacity: 0.95; }
+
+.quiz-option-correct { background: #d3f9d8; border-color: var(--green); }
+
+.quiz-option-wrong { background: #ffe3e3; border-color: var(--red); }

@@ -3,6 +3,7 @@ import { TabBar } from './TabBar'
 import type { Tab } from './TabBar'
 import { PokedexScreen } from './screens/PokedexScreen'
 import { RutasScreen } from './screens/RutasScreen'
+import { FreeQuizScreen } from './screens/FreeQuizScreen'
 import { ReviewScreen } from './screens/ReviewScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 import { LessonScreen } from './screens/LessonScreen'
@@ -93,6 +94,7 @@ export default function App() {
             onScriptChange={(script) => updateSettings({ script })}
           />
         )}
+        {tab === 'prueba' && <FreeQuizScreen settings={settings} />}
         {tab === 'repaso' && <ReviewScreen settings={settings} onPractice={setLesson} />}
         {tab === 'ajustes' && <SettingsScreen settings={settings} onChange={updateSettings} />}
       </main>

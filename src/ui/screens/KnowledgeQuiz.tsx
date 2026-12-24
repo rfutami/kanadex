@@ -8,6 +8,7 @@ import type { Settings } from '../../state/settings'
 import { WritingCanvas } from '../canvas/WritingCanvas'
 import type { WritingCanvasHandle } from '../canvas/WritingCanvas'
 import { playSfx } from '../../audio/sfx'
+import { pickNextIndex } from '../pickNextIndex'
 
 const TOTAL_QUESTIONS = 30
 const PASS_SCORE = CALIBRATION.MASTERY_SCORE
@@ -16,13 +17,6 @@ interface KnowledgeQuizProps {
   group: KanaData[]
   settings: Settings
   onFinish(): void
-}
-
-function pickNextIndex(len: number, prev: number | null): number {
-  if (len <= 1) return 0
-  if (prev === null) return Math.floor(Math.random() * len)
-  const r = Math.floor(Math.random() * (len - 1))
-  return r >= prev ? r + 1 : r
 }
 
 export function KnowledgeQuiz({ group, settings, onFinish }: KnowledgeQuizProps) {

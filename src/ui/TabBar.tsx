@@ -1,4 +1,4 @@
-export type Tab = 'pokedex' | 'rutas' | 'repaso' | 'ajustes'
+export type Tab = 'pokedex' | 'rutas' | 'prueba' | 'repaso' | 'ajustes'
 
 interface TabBarProps {
   tab: Tab
@@ -8,6 +8,7 @@ interface TabBarProps {
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'pokedex', label: 'Pokédex', icon: '📕' },
   { id: 'rutas', label: 'Rutas', icon: '🗺️' },
+  { id: 'prueba', label: 'Prueba', icon: '🧠' },
   { id: 'repaso', label: 'Repaso', icon: '🔁' },
   { id: 'ajustes', label: 'Ajustes', icon: '⚙️' },
 ]

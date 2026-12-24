@@ -13,6 +13,7 @@ describe('App', () => {
     render(<App />)
     expect(screen.getByRole('button', { name: 'Pokédex' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Rutas' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Prueba' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Repaso' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Ajustes' })).toBeInTheDocument()
   })
